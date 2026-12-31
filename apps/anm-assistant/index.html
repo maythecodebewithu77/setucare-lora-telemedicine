@@ -1,0 +1,3003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>SetuCare — ANM Telemedicine Assistant (Prototype)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F1F5F4;
+  --surface:#FFFFFF;
+  --surface-alt:#EAF1EF;
+  --navy:#0F2531;
+  --navy-2:#173947;
+  --border:#DCE5E2;
+  --border-strong:#C4D2CE;
+  --text:#16211F;
+  --text-soft:#4E5C59;
+  --text-mute:#889693;
+  --blue:#1D6E93;
+  --blue-dark:#155472;
+  --blue-tint:#E4F0F5;
+  --red:#B3261E;
+  --red-dark:#7E1B15;
+  --red-tint:#FBE9E7;
+  --amber:#9C5B0E;
+  --amber-dark:#6B3E09;
+  --amber-tint:#FBEEDC;
+  --green:#1F7A47;
+  --green-dark:#155230;
+  --green-tint:#E3F3EA;
+  --gray:#6B7674;
+  --gray-tint:#E9EDEC;
+  --radius-s:8px;
+  --radius-m:14px;
+  --radius-l:20px;
+  --font:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans',sans-serif;
+
+  /* Liquid Glass Surface & Background */
+  --bg: radial-gradient(circle at 10% 20%, rgba(29, 110, 147, 0.15) 0%, rgba(227, 243, 234, 0.5) 40%, rgba(228, 240, 245, 1) 100%);
+  --surface: rgba(255, 255, 255, 0.55);
+  --surface-alt: rgba(234, 241, 239, 0.45);
+  --border: rgba(255, 255, 255, 0.6);
+  --border-strong: rgba(196, 210, 206, 0.6);
+
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,textarea{font-family:inherit;}
+button{-webkit-tap-highlight-color:transparent;}
+:focus-visible{outline:3px solid #7FB6D9;outline-offset:2px;}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+}
+
+#root{display:flex;min-height:100vh;width:100%;position:relative;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:236px;flex-shrink:0;background:var(--navy);color:#fff;
+  display:flex;flex-direction:column;padding:20px 14px;min-height:100vh;position:sticky;top:0;
+}
+.sidebar-brand{display:flex;align-items:center;gap:10px;padding:6px 10px 26px;}
+.brand-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-mark .icon{width:18px;height:18px;color:#fff;}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:.01em;}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px;flex:1;}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:14px 14px;border-radius:12px;border:none;
+  background:transparent;color:#CFE0E6;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer;
+  min-height:52px;width:100%;position:relative;
+}
+.nav-item .icon{width:20px;height:20px;flex-shrink:0;}
+.nav-item:hover{background:var(--navy-2);}
+.nav-item.active{background:#fff;color:var(--navy);}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:12px;font-weight:800;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px;}
+.sidebar-footer{margin-top:16px;padding:10px;}
+.sidebar-comm{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#CFE0E6;padding:10px 12px;border-radius:10px;background:var(--navy-2);}
+.sidebar-comm .icon{width:16px;height:16px;}
+.sidebar-comm.comm-connected{color:#B9F0CE;}
+.sidebar-comm.comm-weak{color:#FBE2AE;}
+.sidebar-comm.comm-offline{color:#F6C0BC;}
+
+/* ---------- Main / header ---------- */
+.main{flex:1;min-width:0;display:flex;flex-direction:column;}
+.topbar{
+  position:sticky;top:0;z-index:5;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:22px 32px 14px;border-bottom:1px solid transparent;
+}
+.topbar-left{display:flex;align-items:center;gap:14px;min-width:0;}
+.icon-btn{
+  width:44px;height:44px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;position:relative;color:var(--text);
+}
+.icon-btn .icon{width:20px;height:20px;}
+.topbar-title{font-size:24px;font-weight:800;margin:0;letter-spacing:-.01em;}
+.topbar-sub{font-size:14px;color:var(--text-soft);margin:2px 0 0;font-weight:600;}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.clock{font-size:14px;font-weight:700;color:var(--text-soft);white-space:nowrap;display:none;}
+.comm-pill{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:999px;font-size:13.5px;font-weight:700;background:var(--surface);border:1px solid var(--border-strong);white-space:nowrap;}
+.comm-pill .icon{width:15px;height:15px;}
+.comm-pill.comm-connected{color:var(--green-dark);background:var(--green-tint);border-color:transparent;}
+.comm-pill.comm-weak{color:var(--amber-dark);background:var(--amber-tint);border-color:transparent;}
+.comm-pill.comm-offline{color:var(--red-dark);background:var(--red-tint);border-color:transparent;}
+.bell-btn{position:relative;}
+.bell-badge{position:absolute;top:6px;right:6px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;min-width:16px;height:16px;display:flex;align-items:center;justify-content:center;padding:0 4px;}
+
+.screen{padding:8px 32px 48px;max-width:980px;width:100%;}
+
+/* ---------- Buttons ---------- */
+.btn{
+  min-height:52px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;
+  cursor:pointer;transition:background .12s ease, transform .05s ease;
+}
+.btn .icon{width:18px;height:18px;}
+.btn:active{transform:scale(.98);}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn-primary{background:var(--blue);color:#fff;}
+.btn-primary:hover{background:var(--blue-dark);}
+.btn-secondary{background:var(--surface);color:var(--blue);border-color:var(--border-strong);}
+.btn-secondary:hover{background:var(--blue-tint);}
+.btn-ghost{background:transparent;color:var(--text-soft);}
+.btn-ghost:hover{background:var(--surface-alt);}
+.btn-danger{background:var(--red);color:#fff;}
+.btn-danger:hover{background:var(--red-dark);}
+.btn-lg{min-height:60px;font-size:16.5px;padding:0 28px;}
+.btn-hero{background:#fff;color:var(--blue-dark);}
+.btn-hero:hover{background:#EFF7FA;}
+.link-btn{background:none;border:none;color:var(--blue);font-weight:700;font-size:13.5px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:6px 4px;min-height:32px;}
+.link-btn .icon{width:14px;height:14px;}
+
+/* ---------- Home ---------- */
+.home-hero{
+  background:var(--blue);color:#fff;border-radius:var(--radius-l);padding:30px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;margin:14px 0 22px;
+  animation:fadeUp .5s ease both;
+}
+.home-hero-text h2{margin:0 0 6px;font-size:23px;font-weight:800;display:flex;align-items:center;gap:10px;}
+.home-hero-text h2 .icon{width:24px;height:24px;flex-shrink:0;}
+.home-hero-text p{margin:0;font-size:15px;color:#D9EAF1;max-width:420px;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+.offline-banner{
+  display:flex;align-items:center;gap:14px;background:var(--red-tint);color:var(--red-dark);
+  border-radius:var(--radius-m);padding:16px 18px;margin-bottom:22px;font-size:14.5px;
+}
+.offline-banner .icon{width:22px;height:22px;flex-shrink:0;}
+.offline-banner > div{flex:1;}
+.offline-banner .btn{flex-shrink:0;min-height:44px;}
+
+.summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px;}
+.summary-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);padding:18px 20px;animation:fadeUp .5s ease both;}
+.summary-card:nth-child(2){animation-delay:.05s;}
+.summary-card:nth-child(3){animation-delay:.1s;}
+.summary-top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--text-soft);}
+.summary-top .p-icon{width:20px;height:20px;}
+.summary-count{font-size:38px;font-weight:800;margin:8px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.summary-caption{font-size:13px;color:var(--text-mute);font-weight:600;}
+.summary-emergency .summary-count{color:var(--red);}
+.summary-priority .summary-count{color:var(--amber);}
+.summary-routine .summary-count{color:var(--green);}
+
+.section-title{font-size:19px;font-weight:800;margin:0 0 14px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;}
+.section-title .icon{width:20px;height:20px;color:var(--blue);flex-shrink:0;}
+
+.consult-list{display:flex;flex-direction:column;gap:10px;}
+.consult-row{
+  display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-m);padding:14px 18px;cursor:pointer;text-align:left;width:100%;min-height:56px;
+  font-size:14.5px;color:var(--text);
+}
+.consult-row:hover{border-color:var(--border-strong);background:var(--surface-alt);}
+.consult-row-left{display:flex;flex-direction:column;gap:2px;min-width:88px;}
+.consult-id{font-weight:800;font-size:15.5px;}
+.consult-time{font-size:12.5px;color:var(--text-mute);font-weight:600;}
+.status-text{margin-left:auto;font-weight:700;color:var(--text-soft);font-size:13.5px;}
+.unread-dot{width:9px;height:9px;border-radius:50%;background:var(--blue);flex-shrink:0;}
+
+.empty-state{display:flex;flex-direction:column;align-items:center;gap:10px;padding:44px 20px;color:var(--text-mute);text-align:center;}
+.empty-state .icon{width:34px;height:34px;}
+
+/* ---------- Badges & priority ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;font-weight:800;font-size:13.5px;white-space:nowrap;}
+.badge .p-icon{width:16px;height:16px;}
+.badge-emergency{background:var(--red-tint);color:var(--red-dark);}
+.badge-priority{background:var(--amber-tint);color:var(--amber-dark);}
+.badge-routine{background:var(--green-tint);color:var(--green-dark);}
+.p-icon{display:inline-flex;}
+.p-icon .icon{width:100%;height:100%;}
+.p-icon-emergency{color:var(--red);}
+.p-icon-priority{color:var(--amber);}
+.p-icon-routine{color:var(--green);}
+
+/* ---------- Wizard ---------- */
+.wizard-wrap{padding-top:10px;}
+.stepper{display:flex;justify-content:space-between;position:relative;margin-bottom:30px;}
+.step{flex:1;display:flex;flex-direction:column;align-items:center;position:relative;}
+.step:not(:last-child)::after{content:'';position:absolute;top:16px;left:calc(50% + 20px);width:calc(100% - 40px);height:2px;background:var(--border-strong);z-index:0;}
+.step.done:not(:last-child)::after{background:var(--blue);}
+.step-dot{width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--border-strong);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--text-mute);z-index:1;}
+.step-dot .icon{width:15px;height:15px;}
+.step.active .step-dot{border-color:var(--blue);color:var(--blue);background:var(--blue-tint);}
+.step.done .step-dot{background:var(--blue);border-color:var(--blue);color:#fff;}
+.step-label{margin-top:7px;font-size:12px;font-weight:700;color:var(--text-mute);text-align:center;}
+.step.active .step-label{color:var(--blue);}
+.step.done .step-label{color:var(--text-soft);}
+
+.wizard-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-l);padding:26px 28px;margin-bottom:18px;}
+.wizard-footer{display:flex;justify-content:space-between;gap:12px;position:sticky;bottom:0;background:linear-gradient(to top, var(--bg) 60%, transparent);padding:14px 0 6px;}
+.wizard-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:22px;flex-wrap:wrap;}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.field{display:flex;flex-direction:column;gap:8px;}
+.field.span-2{grid-column:1 / -1;}
+.field label{font-size:14px;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:6px;}
+.field-icon{width:15px;height:15px;color:var(--blue);flex-shrink:0;}
+.optional{font-weight:600;color:var(--text-mute);}
+.field-error{font-size:13px;font-weight:700;color:var(--red-dark);}
+.field-label{font-size:14px;font-weight:700;color:var(--text-soft);display:block;margin:14px 0 8px;}
+
+.input{
+  width:100%;min-height:52px;border-radius:11px;border:1.5px solid var(--border-strong);background:#fff;
+  padding:0 15px;font-size:16px;color:var(--text);font-weight:600;
+}
+.input:focus{border-color:var(--blue);}
+.textarea{min-height:96px;padding:13px 15px;font-weight:500;resize:vertical;line-height:1.5;}
+.hint-text{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mute);font-weight:600;margin:18px 0 0;}
+.hint-text .icon{width:15px;height:15px;flex-shrink:0;}
+
+.pill-radio-group{display:flex;gap:8px;flex-wrap:wrap;}
+.pill-radio-group.small{margin-top:10px;}
+.pill-radio{
+  display:flex;align-items:center;gap:7px;border:1.5px solid var(--border-strong);border-radius:10px;
+  padding:0 16px;min-height:48px;font-size:14.5px;font-weight:700;color:var(--text-soft);cursor:pointer;background:#fff;
+}
+.pill-radio input{width:16px;height:16px;accent-color:var(--blue);}
+.pill-radio.selected{border-color:var(--blue);background:var(--blue-tint);color:var(--blue-dark);}
+.pill-btn{
+  border:1.5px solid var(--border-strong);border-radius:10px;background:#fff;color:var(--text-soft);
+  font-size:14px;font-weight:700;min-height:44px;padding:0 16px;cursor:pointer;
+}
+.pill-btn.selected{border-color:var(--blue);background:var(--blue-tint);color:var(--blue-dark);}
+
+/* ---------- Vitals ---------- */
+.vitals-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.vital-card{border:2px solid var(--border);border-radius:var(--radius-m);padding:16px 18px;background:#fff;transition:border-color .15s ease;}
+.vital-label{font-size:13.5px;font-weight:700;color:var(--text-soft);margin-bottom:8px;}
+.vital-input-row{display:flex;align-items:baseline;gap:8px;}
+.vital-input{
+  border:none;background:transparent;font-size:30px;font-weight:800;color:var(--text);width:100%;
+  padding:0;font-variant-numeric:tabular-nums;min-height:auto;
+}
+.vital-input.small{font-size:24px;text-align:center;}
+.vital-input:focus{outline:none;}
+.vital-unit{font-size:13.5px;font-weight:700;color:var(--text-mute);white-space:nowrap;}
+.vital-sep{font-size:22px;font-weight:800;color:var(--text-mute);}
+.vital-feedback{font-size:12.5px;font-weight:700;margin-top:8px;min-height:16px;}
+.fb-valid{color:var(--green-dark);}
+.fb-valid::before{content:'✓ ';}
+.fb-suspicious{color:var(--amber-dark);}
+.fb-suspicious::before{content:'⚠ ';}
+.fb-invalid{color:var(--red-dark);}
+.fb-invalid::before{content:'⚠ ';}
+.vital-empty{border-color:var(--border);}
+.vital-valid{border-color:var(--green);}
+.vital-suspicious{border-color:var(--amber);}
+.vital-invalid{border-color:var(--red);}
+
+/* ---------- Symptoms / history chips ---------- */
+.search-row{position:relative;margin-bottom:20px;}
+.search-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-mute);}
+.search-icon .icon{width:100%;height:100%;}
+.search-input{padding-left:42px;}
+.symptom-category{margin-bottom:20px;}
+.category-title{font-size:14.5px;font-weight:800;color:var(--text-soft);margin:0 0 10px;text-transform:none;display:flex;align-items:center;gap:8px;}
+.category-title .icon{width:16px;height:16px;}
+.chip-grid{display:flex;flex-wrap:wrap;gap:10px;}
+.chip{
+  display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--border-strong);border-radius:999px;
+  background:#fff;color:var(--text-soft);font-size:14.5px;font-weight:700;padding:0 16px;min-height:46px;cursor:pointer;
+}
+.chip .icon{width:15px;height:15px;}
+.chip.selected{border-color:var(--blue);background:var(--blue);color:#fff;}
+.selected-symptoms{margin-top:22px;padding-top:18px;border-top:1px solid var(--border);}
+.severity-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;flex-wrap:wrap;}
+.severity-symptom{font-weight:700;font-size:14.5px;}
+.voice-btn{
+  display:inline-flex;align-items:center;gap:8px;border:1.5px dashed var(--border-strong);background:transparent;
+  color:var(--text-soft);font-weight:700;font-size:13.5px;border-radius:10px;padding:9px 14px;margin-top:10px;cursor:pointer;align-self:flex-start;
+}
+.voice-btn .icon{width:16px;height:16px;}
+
+/* ---------- Priority assistant ---------- */
+.priority-computing{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:50px 20px;}
+.spinner{width:38px;height:38px;border:4px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin 0.9s linear infinite;margin-bottom:6px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.assistant-label{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--blue-dark);font-size:14.5px;margin:0 0 16px;}
+.assistant-label .icon{width:18px;height:18px;}
+.priority-result{border-radius:var(--radius-m);padding:22px 24px;border:1.5px solid;}
+.priority-result-head{display:flex;align-items:center;gap:12px;}
+.priority-result-head .p-icon{width:30px;height:30px;}
+.priority-result-head h2{margin:0;font-size:22px;font-weight:800;}
+.priority-sub{margin:8px 0 0;font-size:15px;font-weight:600;}
+.priority-note{margin:12px 0 0;font-size:13px;color:var(--text-mute);font-weight:600;}
+.priority-reasons{margin-top:16px;background:rgba(255,255,255,.55);border-radius:10px;padding:14px 16px;}
+.priority-reasons h4{margin:0 0 8px;font-size:13px;font-weight:800;}
+.priority-reasons ul{margin:0;padding-left:18px;font-size:14px;font-weight:600;}
+.priority-reasons li{margin-bottom:4px;}
+.priority-emergency{background:var(--red-tint);border-color:#EFC3BF;color:var(--red-dark);}
+.priority-priority{background:var(--amber-tint);border-color:#EFDCB6;color:var(--amber-dark);}
+.priority-routine{background:var(--green-tint);border-color:#BEE3CC;color:var(--green-dark);}
+
+/* ---------- Review ---------- */
+.review-section{padding:16px 0;border-bottom:1px solid var(--border);}
+.review-section:last-of-type{border-bottom:none;}
+.review-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.review-head h3{margin:0;font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.review-head h3 .icon{width:16px;height:16px;color:var(--blue);flex-shrink:0;}
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 20px;}
+.rk{display:block;font-size:12.5px;font-weight:700;color:var(--text-mute);margin-bottom:3px;}
+.rv{display:block;font-size:15.5px;font-weight:700;font-variant-numeric:tabular-nums;}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--surface-alt);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:700;color:var(--text-soft);}
+.tag .icon{width:13px;height:13px;color:var(--green-dark);}
+.review-send{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:20px;flex-wrap:wrap;}
+.review-send p{margin:0;font-weight:700;font-size:15.5px;}
+
+/* ---------- Sending ---------- */
+.sending-steps{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:16px;}
+.sending-steps li{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:600;color:var(--text-mute);}
+.sending-steps li .icon{width:22px;height:22px;color:var(--text-mute);flex-shrink:0;opacity:.55;}
+.sending-steps li.active{color:var(--text);}
+.sending-steps li.active .icon{color:var(--blue);opacity:1;}
+.sending-steps li.done{color:var(--text-soft);}
+.sending-steps li.done .icon{color:var(--green);opacity:1;}
+.dot-spin{width:16px;height:16px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;flex-shrink:0;}
+.weak-note{display:flex;align-items:center;gap:8px;color:var(--amber-dark);background:var(--amber-tint);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:700;margin:0 0 6px;}
+.weak-note .icon{width:16px;height:16px;}
+.sending-result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:46px 24px;}
+.sending-result .icon{width:52px;height:52px;}
+.sending-result h2{margin:6px 0 0;font-size:21px;}
+.sending-result.success .icon{color:var(--green);}
+.sending-result.offline .icon{color:var(--amber);}
+.pending-count{font-weight:800;color:var(--amber-dark);}
+.demo-banner{display:flex;align-items:center;gap:8px;background:var(--gray-tint);color:var(--text-soft);border:1px dashed var(--border-strong);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:700;margin:0 0 14px;}
+.demo-banner .icon{width:16px;height:16px;flex-shrink:0;}
+.hw-status-row{margin:14px 0;}
+
+/* ---------- Debug panel ---------- */
+.debug-panel{position:fixed;right:20px;bottom:20px;width:340px;max-height:65vh;overflow:auto;background:#0F2733;color:#DCEFE9;border-radius:14px;padding:16px;z-index:70;box-shadow:0 12px 30px rgba(0,0,0,.35);font-family:ui-monospace,Menlo,Consolas,monospace;}
+.debug-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.debug-panel-head h3{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;color:#fff;margin:0;}
+.debug-panel-head h3 .icon{width:15px;height:15px;}
+.debug-panel-head .icon-btn{width:28px;height:28px;background:rgba(255,255,255,.08);border:none;}
+.debug-panel-head .icon-btn .icon{color:#fff;width:14px;height:14px;}
+.debug-rows{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
+.debug-row{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;}
+.debug-row span{color:#8FB3AC;}
+.debug-row b{color:#fff;font-weight:600;text-align:right;word-break:break-word;}
+.debug-json-block{margin-top:8px;}
+.debug-json-label{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#8FB3AC;font-weight:700;}
+.debug-json-block pre{margin:4px 0 0;background:rgba(255,255,255,.06);border-radius:8px;padding:8px;font-size:11px;white-space:pre-wrap;word-break:break-all;max-height:110px;overflow:auto;}
+
+/* ---------- Messages / Patients ---------- */
+.msg-group{margin-bottom:26px;}
+.queued-section{margin-bottom:26px;}
+.patient-list{display:flex;flex-direction:column;gap:10px;}
+.patient-row{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius-m);padding:14px 18px;cursor:pointer;text-align:left;width:100%;min-height:60px;
+}
+.patient-row:hover{background:var(--surface-alt);}
+.patient-row-left{display:flex;align-items:center;gap:14px;min-width:0;}
+.patient-row-avatar{width:38px;height:38px;border-radius:50%;background:var(--blue-tint);color:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.patient-row-avatar .icon{width:18px;height:18px;}
+.patient-row-right{display:flex;align-items:center;gap:14px;}
+
+/* ---------- Detail / doctor response ---------- */
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px;}
+.detail-head h2{margin:0 0 4px;font-size:22px;display:flex;align-items:center;gap:9px;}
+.detail-head h2 .icon{width:19px;height:19px;color:var(--blue);flex-shrink:0;}
+.past-visits{display:flex;flex-direction:column;gap:8px;margin-bottom:8px;}
+.past-visit-row{display:flex;align-items:center;gap:14px;font-size:14px;padding:8px 0;border-bottom:1px dashed var(--border);}
+.dr-block{margin-bottom:22px;}
+.dr-block p{margin:0;font-size:15px;}
+.bullet-list{margin:0;padding-left:20px;font-size:15px;}
+.bullet-list li{margin-bottom:6px;}
+.prescription-list{display:flex;flex-direction:column;gap:14px;}
+.prescription-card{background:var(--surface-alt);border-radius:12px;padding:16px 18px;}
+.rx-name{font-size:16.5px;font-weight:800;margin-bottom:10px;}
+.med-log{display:flex;flex-direction:column;gap:10px;}
+.med-log-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;cursor:pointer;font-weight:700;font-size:14.5px;}
+.med-log-row input{width:20px;height:20px;accent-color:var(--blue);}
+.med-status{margin-left:auto;font-size:13px;font-weight:800;color:var(--text-mute);}
+.med-status.given{color:var(--green-dark);display:flex;align-items:center;gap:5px;}
+.med-status .icon{width:14px;height:14px;}
+.warning-note{display:flex;align-items:center;gap:8px;background:var(--amber-tint);color:var(--amber-dark);font-weight:700;font-size:14px;padding:14px 16px;border-radius:10px;}
+.warning-note .icon{width:18px;height:18px;flex-shrink:0;}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(11,20,24,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px;}
+.modal-box{background:#fff;border-radius:var(--radius-l);padding:26px 26px;max-width:440px;width:100%;max-height:85vh;overflow:auto;}
+.modal-box h3{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:9px;}
+.modal-box h3 .icon{width:19px;height:19px;color:var(--blue);flex-shrink:0;}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;}
+.modal-priority-options{display:flex;flex-direction:column;gap:10px;margin:14px 0;}
+.priority-option{
+  display:flex;align-items:center;gap:10px;border:1.5px solid var(--border-strong);border-radius:10px;
+  padding:12px 14px;font-weight:700;font-size:15px;background:#fff;color:var(--text);cursor:pointer;text-align:left;
+}
+.priority-option .p-icon{width:20px;height:20px;}
+.priority-option.selected{border-color:currentColor;}
+.priority-option.priority-emergency.selected{background:var(--red-tint);color:var(--red-dark);}
+.priority-option.priority-priority.selected{background:var(--amber-tint);color:var(--amber-dark);}
+.priority-option.priority-routine.selected{background:var(--green-tint);color:var(--green-dark);}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;
+  padding:14px 22px;border-radius:12px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;
+  z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.18);max-width:90vw;
+}
+.toast .icon{width:18px;height:18px;flex-shrink:0;}
+.toast-success .icon{color:#7FE0A8;}
+.toast-error .icon{color:#F5A29B;}
+
+/* ---------- Misc text ---------- */
+.text-soft{color:var(--text-soft);}
+.text-mute{color:var(--text-mute);}
+
+/* ---------- Bottom nav (narrow) ---------- */
+.bottom-nav{display:none;}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 940px){
+  .sidebar{display:none;}
+  .screen{padding:8px 18px 90px;}
+  .topbar{padding:18px 18px 12px;}
+  .form-grid{grid-template-columns:1fr;}
+  .vitals-grid{grid-template-columns:repeat(2,1fr);}
+  .summary-grid{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:repeat(2,1fr);}
+  .home-hero{flex-direction:column;align-items:flex-start;}
+  .step-label{display:none;}
+  .bottom-nav{
+    display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--navy);z-index:40;
+    justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav .nav-item{flex-direction:column;gap:4px;padding:8px 4px;font-size:11px;min-height:52px;background:transparent;color:#CFE0E6;text-align:center;}
+  .bottom-nav .nav-item.active{background:var(--navy-2);color:#fff;border-radius:10px;}
+  .bottom-nav .nav-item span{white-space:nowrap;}
+  .debug-panel{left:12px;right:12px;width:auto;bottom:76px;max-height:50vh;}
+}
+@media (min-width: 700px){
+  .clock{display:block;}
+}
+@media (max-width: 560px){
+  .vitals-grid{grid-template-columns:1fr;}
+  .review-grid{grid-template-columns:1fr;}
+  .comm-pill span{display:none;}
+}
+
+/* ============================================================
+   VISUAL REFRESH — depth & polish (no added motion on re-render)
+   ============================================================ */
+.sidebar{background:linear-gradient(180deg, var(--navy) 0%, #0A1920 100%);}
+.brand-mark{background:linear-gradient(135deg, var(--blue), var(--blue-dark));box-shadow:0 2px 8px rgba(29,110,147,.35);}
+.nav-item{transition:background .15s ease;}
+.nav-item.active{box-shadow:0 2px 6px rgba(0,0,0,.15);}
+
+.wizard-card, .summary-card, .consult-row, .patient-row, .prescription-card, .uhi-card, .uhi-record-card, .modal-box{
+  box-shadow:0 1px 2px rgba(15,37,49,.05), 0 6px 16px rgba(15,37,49,.05);
+}
+.consult-row, .patient-row{transition:transform .12s ease, box-shadow .12s ease, background .12s ease, border-color .12s ease;}
+.consult-row:hover, .patient-row:hover{transform:translateY(-1px); box-shadow:0 4px 14px rgba(15,37,49,.10);}
+
+.btn{transition:background .12s ease, transform .05s ease, box-shadow .15s ease;}
+.btn-primary{box-shadow:0 2px 8px rgba(29,110,147,.28);}
+.btn-primary:hover{box-shadow:0 4px 12px rgba(29,110,147,.32);}
+.btn-hero{box-shadow:0 4px 14px rgba(11,32,42,.18);}
+.btn-sm{min-height:42px;padding:0 16px;font-size:14px;}
+
+.home-hero{background:linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%); position:relative; overflow:hidden;}
+.home-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.08);}
+.home-hero::before{content:"";position:absolute;right:60px;bottom:-46px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.06);}
+.home-hero-text{position:relative;z-index:1;}
+.home-hero > .btn{position:relative;z-index:1;}
+
+.priority-emergency{box-shadow:0 4px 16px rgba(179,38,30,.12);}
+.priority-priority{box-shadow:0 4px 16px rgba(156,91,14,.10);}
+.priority-routine{box-shadow:0 4px 16px rgba(31,122,71,.10);}
+
+.vital-icon{width:16px;height:16px;color:var(--text-mute);margin-right:7px;vertical-align:-3px;}
+.vital-valid{background:var(--green-tint);}
+.vital-suspicious{background:var(--amber-tint);}
+.vital-invalid{background:var(--red-tint);}
+.vital-card{transition:border-color .15s ease, background .15s ease;}
+
+.rv .icon{width:14px;height:14px;vertical-align:-2px;margin-right:4px;color:var(--green-dark);}
+
+/* ---------- UHI / ABHA components ---------- */
+.uhi-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-l);padding:20px 22px;margin-bottom:18px;}
+.uhi-idle{border-style:dashed;border-color:var(--border-strong);}
+.uhi-linked{border-color:var(--green);background:var(--green-tint);}
+.uhi-unavailable{border-color:var(--amber);background:var(--amber-tint);}
+.uhi-skipped{border-color:var(--border);}
+.uhi-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.uhi-tag{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:14.5px;color:var(--blue-dark);}
+.uhi-tag .icon{width:17px;height:17px;}
+.uhi-tag-sub{font-weight:600;color:var(--text-mute);font-size:12.5px;}
+.uhi-verified{display:inline-flex;align-items:center;gap:5px;color:var(--green-dark);font-weight:800;font-size:13px;background:#fff;padding:5px 11px;border-radius:999px;}
+.uhi-verified .icon{width:14px;height:14px;}
+.uhi-copy{font-size:14px;color:var(--text-soft);font-weight:600;margin:0 0 14px;line-height:1.5;display:flex;align-items:flex-start;gap:8px;}
+.uhi-copy .icon{width:16px;height:16px;flex-shrink:0;margin-top:1px;}
+.uhi-input-row{display:flex;gap:10px;flex-wrap:wrap;}
+.uhi-input-row .input{flex:1;min-width:220px;}
+.uhi-searching{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--blue-dark);padding:4px 0;}
+.uhi-linked-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.uhi-avatar{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex-shrink:0;}
+.uhi-linked-info{flex:1;min-width:160px;}
+.uhi-linked-name{font-weight:800;font-size:16px;}
+.uhi-linked-meta{font-size:12.5px;color:var(--text-mute);font-weight:600;margin-top:2px;}
+.uhi-weak-note{display:flex;align-items:center;gap:8px;color:var(--amber-dark);font-size:13px;font-weight:700;margin:12px 0 0;}
+.uhi-weak-note .icon{width:15px;height:15px;}
+.uhi-summary{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.uhi-summary-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--green-dark);}
+.uhi-summary-chip .icon{width:14px;height:14px;}
+.uhi-chip-allergy{color:var(--amber-dark);}
+.uhi-hint{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-mute);font-weight:600;margin:12px 0 0;}
+.uhi-hint .icon{width:14px;height:14px;flex-shrink:0;}
+.uhi-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px;}
+.from-uhi-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;color:var(--green-dark);background:var(--green-tint);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle;}
+.from-uhi-tag .icon{width:11px;height:11px;}
+.section-head-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.uhi-source-badge{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--green-dark);background:var(--green-tint);padding:6px 12px;border-radius:999px;}
+.uhi-source-badge .icon{width:13px;height:13px;}
+.uhi-records-list{display:flex;flex-direction:column;gap:10px;}
+.uhi-record-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.uhi-record-main{display:flex;align-items:flex-start;gap:12px;}
+.uhi-record-main .icon{width:18px;height:18px;color:var(--green);flex-shrink:0;margin-top:2px;}
+.uhi-record-name{font-weight:800;font-size:15px;}
+.uhi-record-meta{font-size:12.5px;color:var(--text-mute);font-weight:600;margin-top:2px;}
+.uhi-record-allergy .uhi-record-main .icon{color:var(--amber-dark);}
+.uhi-added-list{margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);}
+.uhi-added-list h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--text-soft);}
+.tag-remove{border:none;background:none;padding:0;margin-left:2px;display:inline-flex;color:inherit;cursor:pointer;opacity:.7;}
+.tag-remove:hover{opacity:1;}
+.tag-remove .icon{width:11px;height:11px;}
+.tag-uhi{background:var(--green-tint);color:var(--green-dark);}
+.tag-uhi .icon{color:var(--green-dark);}
+.tag-anm{background:var(--blue-tint);color:var(--blue-dark);}
+.tag-anm .icon{color:var(--blue-dark);}
+.uhi-mini-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;color:var(--green-dark);background:var(--green-tint);padding:3px 9px;border-radius:999px;vertical-align:middle;margin-left:8px;}
+.uhi-mini-badge .icon{width:11px;height:11px;}
+.mini-uhi-tag{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:800;color:var(--green-dark);margin-left:6px;}
+.mini-uhi-tag .icon{width:10px;height:10px;}
+
+@media (max-width: 560px){
+  .uhi-input-row{flex-direction:column;}
+  .uhi-input-row .btn{width:100%;}
+}
+
+/* Liquid Glass Overrides */
+html, body, #root {
+  background: var(--bg);
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(circle at 15% 50%, rgba(29, 110, 147, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(31, 122, 71, 0.05) 0%, transparent 50%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sidebar {
+  background: rgba(15, 37, 49, 0.75) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.topbar {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.5);
+}
+
+.summary-card, .consult-row, .patient-row, .wizard-card, .uhi-card, .modal-box, .prescription-card, .uhi-record-card {
+  background: rgba(255, 255, 255, 0.55) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.8) !important;
+}
+
+.consult-row:hover, .patient-row:hover, .summary-card:hover {
+  background: rgba(255, 255, 255, 0.7) !important;
+}
+
+.btn-secondary, .icon-btn, .pill-btn, .chip, .comm-pill {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(8px);
+  border-color: var(--border-strong) !important;
+}
+.btn-secondary:hover:not(:disabled), .icon-btn:hover, .pill-btn:hover, .chip:hover, .comm-pill:hover {
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+
+.chip.selected, .pill-btn.selected, .pill-radio.selected {
+  background: rgba(29, 110, 147, 0.15) !important;
+  border-color: var(--blue) !important;
+}
+.chip.selected {
+  background: var(--blue) !important;
+}
+
+input, select, textarea {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong) !important;
+}
+input:focus, select:focus, textarea:focus {
+  background: rgba(255, 255, 255, 0.7) !important;
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 3px rgba(29, 110, 147, 0.15) !important;
+}
+
+.vital-card {
+  background: rgba(255, 255, 255, 0.4) !important;
+  backdrop-filter: blur(8px);
+}
+
+.modal-backdrop {
+  background: rgba(11, 20, 24, 0.4) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+
+/* === Lively UI Elements === */
+
+/* 1. Animated Floating Blobs */
+@keyframes float1 {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(5vw, 10vh) scale(1.1); }
+  66% { transform: translate(-3vw, 5vh) scale(0.9); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes float2 {
+  0% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-5vw, -8vh) scale(1.15); }
+  66% { transform: translate(4vw, -2vh) scale(0.85); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes float3 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8vw, -5vh) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 80%, rgba(29, 110, 147, 0.08) 0%, transparent 40%);
+  z-index: -1;
+  pointer-events: none;
+  animation: float3 15s ease-in-out infinite;
+}
+
+body::before {
+  animation: float1 20s ease-in-out infinite alternate;
+}
+
+/* 2. Pulsing Action Buttons */
+@keyframes pulse-glow {
+  0% { box-shadow: 0 4px 12px rgba(29, 110, 147, 0.3); }
+  50% { box-shadow: 0 4px 20px rgba(29, 110, 147, 0.6); }
+  100% { box-shadow: 0 4px 12px rgba(29, 110, 147, 0.3); }
+}
+.btn-primary {
+  animation: pulse-glow 3s infinite;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.02);
+  animation: none;
+  box-shadow: 0 6px 24px rgba(29, 110, 147, 0.7);
+}
+
+/* 3. Card Hover & Lift */
+.summary-card, .consult-row, .patient-row, .uhi-record-card {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background 0.3s ease !important;
+}
+.summary-card:hover, .consult-row:hover, .patient-row:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9) !important;
+}
+
+/* 4. Glass Shimmer Sweep */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.home-hero {
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; right: 0; bottom: 0;
+  width: 50%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: skewX(-20deg);
+  animation: shimmer 6s infinite linear;
+  pointer-events: none;
+}
+
+/* 5. Heartbeat for Emergency */
+@keyframes heartbeat {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.3); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.3); }
+  70% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+.p-icon-emergency .icon {
+  animation: heartbeat 2s infinite;
+}
+
+/* 6. Glowing Unread Dot */
+@keyframes glowing-dot {
+  0% { box-shadow: 0 0 0 0 rgba(29, 110, 147, 0.4); }
+  70% { box-shadow: 0 0 0 6px rgba(29, 110, 147, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(29, 110, 147, 0); }
+}
+.unread-dot {
+  animation: glowing-dot 2s infinite;
+}
+
+/* 7. Animated Sidebar Items */
+.nav-item {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.nav-item:hover {
+  transform: translateX(4px);
+}
+.nav-item.active {
+  transform: scale(1.02);
+}
+
+/* 8. Spinner pulse for sending state */
+@keyframes pulse-border {
+  0% { border-color: rgba(29, 110, 147, 0.2); border-top-color: var(--blue); }
+  50% { border-color: rgba(29, 110, 147, 0.5); border-top-color: var(--blue); }
+  100% { border-color: rgba(29, 110, 147, 0.2); border-top-color: var(--blue); }
+}
+.spinner {
+  animation: spin 0.9s linear infinite, pulse-border 1.5s ease-in-out infinite;
+}
+
+/* 9. Subtly bouncing wizard dots */
+.step.active .step-dot {
+  animation: pulse-glow 2s infinite;
+}
+
+
+/* === Enhanced Serial Debug Monitor === */
+.debug-panel {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 460px;
+  max-height: 80vh;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-bottom: none;
+  border-right: none;
+  border-radius: 16px 0 0 0;
+  color: #E2E8F0;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, Consolas, monospace;
+  font-size: 12.5px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -4px -4px 30px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: debugSlideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes debugSlideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.debug-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
+  gap: 8px;
+}
+.debug-panel-head h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: #38BDF8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.02em;
+}
+.debug-panel-head .icon-btn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  color: #94A3B8 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 8px !important;
+}
+.debug-panel-head .icon-btn:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: #F1F5F9 !important;
+}
+.debug-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.03);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.debug-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.debug-chip-ok {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34D399;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+}
+.debug-chip-off {
+  background: rgba(248, 113, 113, 0.15);
+  color: #F87171;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+}
+.debug-chip-warn {
+  background: rgba(251, 191, 36, 0.15);
+  color: #FBBF24;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+.debug-chip-info {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7DD3FC;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+.debug-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.debug-status-dot.dot-ok { background: #34D399; box-shadow: 0 0 6px #34D399; }
+.debug-status-dot.dot-off { background: #F87171; box-shadow: 0 0 6px #F87171; }
+.debug-status-dot.dot-warn { background: #FBBF24; box-shadow: 0 0 6px #FBBF24; }
+
+.debug-log-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+  min-height: 180px;
+  max-height: 45vh;
+  scroll-behavior: smooth;
+}
+.debug-log-area::-webkit-scrollbar { width: 5px; }
+.debug-log-area::-webkit-scrollbar-track { background: transparent; }
+.debug-log-area::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 999px; }
+
+.debug-log-entry {
+  padding: 5px 8px;
+  border-radius: 6px;
+  margin-bottom: 3px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: break-all;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  animation: logFade 0.2s ease;
+}
+@keyframes logFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.debug-log-entry.log-tx {
+  background: rgba(56, 189, 248, 0.08);
+  border-left: 3px solid #38BDF8;
+}
+.debug-log-entry.log-rx {
+  background: rgba(52, 211, 153, 0.08);
+  border-left: 3px solid #34D399;
+}
+.debug-log-entry.log-err {
+  background: rgba(248, 113, 113, 0.1);
+  border-left: 3px solid #F87171;
+}
+.debug-log-entry.log-sys {
+  background: rgba(148, 163, 184, 0.06);
+  border-left: 3px solid #64748B;
+  color: #94A3B8;
+}
+.log-dir {
+  font-weight: 800;
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.log-tx .log-dir { background: rgba(56, 189, 248, 0.2); color: #7DD3FC; }
+.log-rx .log-dir { background: rgba(52, 211, 153, 0.2); color: #6EE7B7; }
+.log-err .log-dir { background: rgba(248, 113, 113, 0.2); color: #FCA5A5; }
+.log-sys .log-dir { background: rgba(148, 163, 184, 0.15); color: #94A3B8; }
+.log-time {
+  color: #64748B;
+  font-size: 10px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.log-body {
+  flex: 1;
+  min-width: 0;
+}
+.log-body pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-family: inherit;
+  font-size: inherit;
+}
+.debug-log-empty {
+  text-align: center;
+  color: #64748B;
+  padding: 30px 16px;
+  font-size: 12px;
+}
+
+.debug-send-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+}
+.debug-send-input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  color: #E2E8F0 !important;
+  padding: 8px 12px !important;
+  font-family: inherit !important;
+  font-size: 12px !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+}
+.debug-send-input::placeholder { color: #64748B !important; }
+.debug-send-input:focus { border-color: #38BDF8 !important; background: rgba(255, 255, 255, 0.1) !important; }
+.debug-send-btn {
+  background: #38BDF8 !important;
+  color: #0F172A !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 8px 14px !important;
+  font-weight: 800 !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.04em !important;
+}
+.debug-send-btn:hover { background: #7DD3FC !important; }
+.debug-send-btn:disabled { opacity: 0.4 !important; cursor: not-allowed !important; }
+.debug-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+.debug-tool-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #94A3B8 !important;
+  border-radius: 6px !important;
+  padding: 4px 10px !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+.debug-tool-btn:hover { background: rgba(255, 255, 255, 0.12) !important; color: #E2E8F0 !important; }
+.debug-tool-btn .icon { width: 12px !important; height: 12px !important; }
+.debug-counter {
+  margin-left: auto;
+  font-size: 10px;
+  color: #64748B;
+  font-weight: 600;
+}
+
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   MOCK / REFERENCE DATA
+   ============================================================ */
+var ANM = { name:"Lakshmi Devi", role:"Auxiliary Nurse Midwife", center:"Kotagiri Hill Sub-Centre", district:"Nilgiris District" };
+
+var now = new Date();
+function hoursAgo(h){ return new Date(now.getTime() - h*3600*1000); }
+function daysAgo(d){ return new Date(now.getTime() - d*86400*1000); }
+
+var consultations = [
+  { id:"P-1044", age:34, sex:"Female", weight:58,
+    vitals:{temp:"39.2",bpSys:"150",bpDia:"95",hr:"118",spo2:"91",glucose:"",glucoseContext:"random",resp:"26",height:""},
+    symptoms:["Difficulty breathing","Chest discomfort"], symptomSeverity:{"Difficulty breathing":"Severe"},
+    history:["Asthma"], observations:"Patient appears distressed. Family reports sudden onset this morning.",
+    priority:"emergency", priorityReasons:["Oxygen level is lower than normal","Difficulty breathing reported","Blood pressure is higher than normal"],
+    overridden:false, overrideReason:"", status:"reviewing", createdAt:hoursAgo(0.3), doctorResponse:null, unread:false, pastVisits:[] },
+
+  { id:"P-1042", age:52, sex:"Female", weight:61,
+    vitals:{temp:"38.4",bpSys:"128",bpDia:"82",hr:"92",spo2:"94",glucose:"168",glucoseContext:"random",resp:"22",height:"158"},
+    symptoms:["Fever","Cough","Body pain"], symptomSeverity:{},
+    history:["Diabetes"], historySource:{"Diabetes":"uhi"}, uhiLinked:true, abhaId:"23-4471-8890-6612", observations:"",
+    priority:"emergency", priorityReasons:["Concerning vital reading","Breathing difficulty reported"],
+    overridden:false, overrideReason:"", status:"waiting", createdAt:hoursAgo(1.1), doctorResponse:null, unread:false,
+    pastVisits:[{date:"2 months ago", priority:"routine", note:"Routine antenatal check-up"}] },
+
+  { id:"P-1041", age:29, sex:"Male", weight:70,
+    vitals:{temp:"38.6",bpSys:"118",bpDia:"76",hr:"88",spo2:"97",glucose:"110",glucoseContext:"random",resp:"18",height:""},
+    symptoms:["Fever","Headache","Weakness"], symptomSeverity:{},
+    history:[], observations:"",
+    priority:"priority", priorityReasons:["High fever"],
+    overridden:false, overrideReason:"", status:"responded", createdAt:hoursAgo(1.6), unread:true, pastVisits:[],
+    doctorResponse:{
+      assessment:"Likely viral fever with mild dehydration. No signs of a serious infection at this time.",
+      measures:["Encourage oral fluids frequently","Monitor temperature every four hours","Recheck if fever crosses 39°C or persists beyond three days"],
+      prescriptions:[
+        {medicine:"Paracetamol 500mg", dose:"1 tablet", frequency:"Every 6 hours if fever", duration:"3 days", instructions:"Take after food."},
+        {medicine:"ORS sachets", dose:"1 sachet in 1 litre water", frequency:"Through the day as needed", duration:"Until symptoms improve", instructions:"Sip slowly. Prepare fresh each time."}
+      ],
+      followUp:"Recheck at the sub-centre in 3 days, or sooner if the condition worsens.",
+      referral:null,
+      medicineLog:[{name:"Paracetamol 500mg", given:false},{name:"ORS sachets", given:true}]
+    } },
+
+  { id:"P-1039", age:8, sex:"Male", weight:24,
+    vitals:{temp:"37.1",bpSys:"",bpDia:"",hr:"96",spo2:"98",glucose:"",glucoseContext:"random",resp:"20",height:""},
+    symptoms:["Skin problem"], symptomSeverity:{},
+    history:[], observations:"",
+    priority:"routine", priorityReasons:["No concerning readings or symptoms were identified."],
+    overridden:false, overrideReason:"", status:"completed", createdAt:hoursAgo(2.3), unread:false, pastVisits:[],
+    doctorResponse:{
+      assessment:"Mild fungal skin infection, likely ringworm.",
+      measures:["Keep the area clean and dry","Avoid sharing towels or clothing"],
+      prescriptions:[{medicine:"Clotrimazole cream 1%", dose:"Thin layer", frequency:"Twice daily", duration:"2 weeks", instructions:"Apply to the affected area only."}],
+      followUp:"No further follow-up needed unless the rash spreads or worsens.",
+      referral:null,
+      medicineLog:[{name:"Clotrimazole cream 1%", given:true}]
+    } },
+
+  { id:"P-1038", age:45, sex:"Male", weight:66,
+    vitals:{temp:"37.6",bpSys:"146",bpDia:"92",hr:"84",spo2:"96",glucose:"",glucoseContext:"random",resp:"18",height:""},
+    symptoms:["Headache","Dizziness"], symptomSeverity:{},
+    history:["Hypertension"], historySource:{"Hypertension":"uhi"}, uhiLinked:true, abhaId:"14-2290-6673-4410", observations:"",
+    priority:"priority", priorityReasons:["Blood pressure is higher than normal"],
+    overridden:false, overrideReason:"", status:"waiting", createdAt:daysAgo(1), doctorResponse:null, unread:false, pastVisits:[] },
+
+  { id:"P-1037", age:61, sex:"Female", weight:54,
+    vitals:{temp:"37.0",bpSys:"132",bpDia:"84",hr:"78",spo2:"97",glucose:"",glucoseContext:"random",resp:"16",height:""},
+    symptoms:["Weakness","Loss of appetite"], symptomSeverity:{},
+    history:["Previous major illness"], observations:"",
+    priority:"priority", priorityReasons:["Ongoing weakness and reduced appetite reported by the ANM"],
+    overridden:false, overrideReason:"", status:"reviewing", createdAt:daysAgo(1.3), doctorResponse:null, unread:false, pastVisits:[] },
+
+  { id:"P-1035", age:19, sex:"Female", weight:48,
+    vitals:{temp:"36.8",bpSys:"110",bpDia:"70",hr:"80",spo2:"99",glucose:"",glucoseContext:"random",resp:"16",height:""},
+    symptoms:["Nausea"], symptomSeverity:{},
+    history:["Pregnancy"], observations:"",
+    priority:"routine", priorityReasons:["No concerning readings or symptoms were identified."],
+    overridden:false, overrideReason:"", status:"waiting", createdAt:daysAgo(2), doctorResponse:null, unread:false, pastVisits:[] },
+
+  { id:"P-1033", age:66, sex:"Male", weight:59,
+    vitals:{temp:"36.9",bpSys:"128",bpDia:"80",hr:"74",spo2:"98",glucose:"",glucoseContext:"random",resp:"16",height:""},
+    symptoms:["Body pain"], symptomSeverity:{},
+    history:["Heart condition"], observations:"",
+    priority:"routine", priorityReasons:["No concerning readings or symptoms were identified."],
+    overridden:false, overrideReason:"", status:"completed", createdAt:daysAgo(3), unread:false,
+    pastVisits:[{date:"1 month ago", priority:"routine", note:"Routine check-up, stable"}],
+    doctorResponse:{
+      assessment:"Stable. No acute concerns. Chronic condition is well managed.",
+      measures:["Continue current medication","Maintain regular follow-up"],
+      prescriptions:[{medicine:"Amlodipine 5mg", dose:"1 tablet", frequency:"Once daily, morning", duration:"30 days", instructions:"Take at the same time each day."}],
+      followUp:"Routine follow-up in 4 weeks.",
+      referral:null,
+      medicineLog:[{name:"Amlodipine 5mg", given:true}]
+    } }
+];
+
+/* Mock ABHA / UHI health-record lookups — demo only. A real integration would
+   call the UHI gateway over the ABDM Health Information Exchange, with patient
+   consent, to fetch verified records. None of that is implemented here. */
+var UHI_PROFILES = [
+  { name:"Muthulakshmi R.", age:54, sex:"Female",
+    records:[
+      {condition:"Hypertension", since:"Diagnosed 2019", facility:"Govt. Taluk Hospital, Ooty"},
+      {condition:"Type 2 Diabetes", since:"Diagnosed 2021", facility:"Govt. Taluk Hospital, Ooty"}
+    ], allergy:"Penicillin", lastVisit:"Govt. Taluk Hospital, Ooty — 14 Mar 2026" },
+  { name:"Selvam K.", age:41, sex:"Male",
+    records:[ {condition:"Asthma", since:"Since childhood", facility:"PHC Kotagiri"} ],
+    allergy:null, lastVisit:"PHC Kotagiri — 2 Jan 2026" },
+  { name:"Devika M.", age:27, sex:"Female", records:[], allergy:null, lastVisit:null }
+];
+function mockUhiLookup(id){
+  var sum = 0; for(var i=0;i<id.length;i++) sum += id.charCodeAt(i);
+  return UHI_PROFILES[sum % UHI_PROFILES.length];
+}
+function maskAbha(id){
+  id = (id||"").replace(/\s+/g,"");
+  if(id.length<=4) return id;
+  return "•••• •••• " + id.slice(-4);
+}
+
+var SYMPTOM_CATEGORIES = [
+  { name:"General", icon:"thermometer", items:["Fever","Weakness","Fatigue","Body pain","Dizziness","Loss of appetite"] },
+  { name:"Respiratory", icon:"lungs", items:["Cough","Difficulty breathing","Chest discomfort","Sore throat"] },
+  { name:"Gastrointestinal", icon:"stomach", items:["Vomiting","Diarrhea","Abdominal pain","Nausea"] },
+  { name:"Neurological", icon:"brain", items:["Headache","Confusion","Fainting","Seizure"] },
+  { name:"Other", icon:"bandage", items:["Injury","Swelling","Skin problem"] }
+];
+var SYMPTOM_ICONS = {
+  "Fever":"thermometer","Weakness":"activity","Fatigue":"activity","Body pain":"bandage","Dizziness":"activity","Loss of appetite":"stomach",
+  "Cough":"wind","Difficulty breathing":"lungs","Chest discomfort":"heart","Sore throat":"wind",
+  "Vomiting":"stomach","Diarrhea":"stomach","Abdominal pain":"stomach","Nausea":"stomach",
+  "Headache":"brain","Confusion":"brain","Fainting":"activity","Seizure":"alert-triangle",
+  "Injury":"bandage","Swelling":"bandage","Skin problem":"bandage"
+};
+function symptomIcon(item){ return icon(SYMPTOM_ICONS[item] || "check"); }
+var HISTORY_ITEMS = ["Diabetes","Hypertension","Heart condition","Asthma","Kidney condition","Pregnancy","Previous major illness","Current medication","No known history"];
+var HISTORY_ICONS = {
+  "Diabetes":"droplet","Hypertension":"heart","Heart condition":"activity","Asthma":"wind",
+  "Kidney condition":"kidney","Pregnancy":"baby","Previous major illness":"clipboard",
+  "Current medication":"pill","No known history":"ban"
+};
+function historyIcon(item){ return icon(HISTORY_ICONS[item] || "check"); }
+var LANGUAGES = [["en","English"],["ta","தமிழ்"],["hi","हिन्दी"],["ml","മലയാളం"],["kn","ಕನ್ನಡ"],["te","తెలుగు"]];
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+var ICONS = {
+  home:'<path d="M4 11.5 12 4l8 7.5"/><path d="M6 10v9a1 1 0 0 0 1 1h4v-6h2v6h4a1 1 0 0 0 1-1v-9"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  user:'<circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.5 3-6 7-6s7 2.5 7 6"/>',
+  inbox:'<path d="M4 12h4l1.5 3h5L16 12h4"/><path d="M4 12 5.5 5h13L20 12v6a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18Z"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3H9.8l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12a7 7 0 0 0 .1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2l.4 2.6h4.4l.4-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.06-.4.1-.8.1-1.2Z"/>',
+  bell:'<path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9Z"/><path d="M9.5 17a2.5 2.5 0 0 0 5 0"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4-4"/>',
+  "arrow-left":'<path d="M19 12H5M11 5l-7 7 7 7"/>',
+  "chevron-left":'<path d="m14 5-7 7 7 7"/>',
+  "chevron-right":'<path d="m10 5 7 7-7 7"/>',
+  check:'<path d="M4 12.5 9.5 18 20 6"/>',
+  "check-circle":'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.5 2.5L16 9"/>',
+  "alert-triangle":'<path d="M12 3 2 20h20Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/>',
+  "alert-circle":'<circle cx="12" cy="12" r="9"/><path d="M12 7v6"/><circle cx="12" cy="16.2" r="0.9" fill="currentColor" stroke="none"/>',
+  alert:'<path d="M12 3 2 20h20Z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/>',
+  edit:'<path d="M4 20h4L18.5 9.5a2 2 0 0 0 0-2.8l-1.2-1.2a2 2 0 0 0-2.8 0L4 15.5Z"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="9" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
+  "wifi-weak":'<path d="M6.5 12.8a10 10 0 0 1 11 0M10 16.5a5 5 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>',
+  "wifi-off":'<path d="M3 3l18 18M3 9a15 15 0 0 1 8.5-3.3M17.5 6.9A15 15 0 0 1 21 9M6.5 12.8a10 10 0 0 1 4.5-2.1m4 .5a10 10 0 0 1 2.5 1.6M10 16.5a5 5 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>',
+  wifi:'<path d="M3 9a15 15 0 0 1 18 0M6.5 12.8a10 10 0 0 1 11 0M10 16.5a5 5 0 0 1 4 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor" stroke="none"/>',
+  send:'<path d="M4 12 20 4l-6 16-3-7-7-1Z"/>',
+  mail:'<rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  cross:'<path d="M12 4v16M4 12h16"/>',
+  circle:'<circle cx="12" cy="12" r="6"/>',
+  link:'<path d="M9.5 14.5 14.5 9.5"/><path d="M11 7.5 12.4 6a3.6 3.6 0 0 1 5.1 5.1L16 12.5"/><path d="M13 16.5 11.6 18a3.6 3.6 0 0 1-5.1-5.1L8 11.5"/>',
+  "shield-check":'<path d="M12 3 5 6v5c0 5 3 8.5 7 10 4-1.5 7-5 7-10V6Z"/><path d="m9 12 2 2 4-4.5"/>',
+  refresh:'<path d="M4 4v5.5h5.5"/><path d="M20 20v-5.5h-5.5"/><path d="M4.7 9.5A8 8 0 0 1 19 7.2M19.3 14.5A8 8 0 0 1 5 16.8"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+  thermometer:'<path d="M12 14.5V5a2 2 0 1 0-4 0v9.5a4 4 0 1 0 4 0Z"/><path d="M10 7.5h1.2"/>',
+  heart:'<path d="M12 20s-7-4.3-9.5-8.8A5 5 0 0 1 12 6a5 5 0 0 1 9.5 5.2C19 15.7 12 20 12 20Z"/>',
+  droplet:'<path d="M12 3s6 7.2 6 11.2a6 6 0 0 1-12 0C6 10.2 12 3 12 3Z"/>',
+  lungs:'<path d="M12 3v8.5"/><path d="M12 12c-.8 2.8-1.8 3.7-3.7 3.7-2.3 0-3.3-1.8-3.3-4.1C5 8.9 6.4 7 8.3 7c1.5 0 2.8.9 3.7 2.6Z"/><path d="M12 12c.8 2.8 1.8 3.7 3.7 3.7 2.3 0 3.3-1.8 3.3-4.1C19 8.9 17.6 7 15.7 7c-1.5 0-2.8.9-3.7 2.6Z"/>',
+  wind:'<path d="M3 8h11.5a2.7 2.7 0 1 0-2.7-2.7"/><path d="M3 12.2h15.3a2.7 2.7 0 1 1-2.7 2.7"/><path d="M3 16.4h9"/>',
+  activity:'<path d="M3 12h4l2-7 4 14 2-7h6"/>',
+  ruler:'<rect x="3" y="9" width="18" height="6" rx="1.5"/><path d="M7 9v2.4M11 9v2.4M15 9v2.4"/>',
+  stethoscope:'<path d="M6 4v6a4 4 0 0 0 8 0V4"/><path d="M6 4H4.5M14 4h1.5"/><path d="M18 11v2.5a6.5 6.5 0 0 1-13 0V11"/><circle cx="19.5" cy="11" r="1.8"/>',
+  brain:'<path d="M9 4.5a3 3 0 0 0-3 3v.3A3.2 3.2 0 0 0 4.5 13a3 3 0 0 0 1.7 5.4A3 3 0 0 0 9 21a3 3 0 0 0 3-3V7.5A3 3 0 0 0 9 4.5Z"/><path d="M15 4.5a3 3 0 0 1 3 3v.3a3.2 3.2 0 0 1 1.5 5.2 3 3 0 0 1-1.7 5.4A3 3 0 0 1 15 21a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3Z"/>',
+  stomach:'<path d="M8 4c0 2-2.5 2.5-2.5 6 0 5 3 8 6.5 8s6-2.7 6-6.7c0-2.6-1.5-3.6-3-3.6-1.7 0-1.8 1.6-3.4 1.6-2 0-1.8-3-1.6-5.3"/>',
+  bandage:'<rect x="3" y="8" width="18" height="8" rx="3" transform="rotate(-8 12 12)"/><path d="M9.5 9.3 11 15" transform="rotate(-8 12 12)"/><path d="M13 8.7l1.5 5.7" transform="rotate(-8 12 12)"/>',
+  pill:'<rect x="3.5" y="9" width="17" height="6.5" rx="3.25" transform="rotate(-40 12 12.25)"/><path d="M12 8.5 15.7 16" transform="rotate(-40 12 12.25)"/>',
+  baby:'<circle cx="12" cy="7" r="3.2"/><path d="M8.5 8.7C6 9.8 5 12 5 14.5c0 3 3 5.5 7 5.5s7-2.5 7-5.5c0-2.5-1-4.7-3.5-5.8"/><path d="M9.5 7c0-1 .5-1.6 1-1.6M14.5 7c0-1-.5-1.6-1-1.6"/>',
+  kidney:'<path d="M9 4C6 4 4.5 7 4.5 11c0 5 2 9 5.5 9 2 0 2.3-1.8 1.6-3.3-.8-1.7-2-2.4-1.3-4C11 11 13 11.3 14.7 10c1.7-1.3 2-3 1-4.5C14.5 3.7 11.5 4 9 4Z"/>',
+  ban:'<circle cx="12" cy="12" r="9"/><path d="M5.5 5.5l13 13"/>',
+  clipboard:'<rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9 4.5V4a2 2 0 0 1 4 0v.5"/><path d="M9 10h6M9 13.5h6M9 17h4"/>',
+  "clipboard-check":'<rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9 4.5V4a2 2 0 0 1 4 0v.5"/><path d="m9.2 13 2 2 3.6-4"/>',
+  calendar:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>',
+  "id-card":'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.8 1.7-2.7 3-2.7s2.5.9 3 2.7"/><path d="M14.5 10h4M14.5 13h4"/>',
+  scale:'<path d="M12 3v3M7 6h10M4 10.5l3-4.5 3 4.5a3 3 0 0 1-6 0ZM14 10.5l3-4.5 3 4.5a3 3 0 0 1-6 0Z"/><rect x="6" y="17" width="12" height="4" rx="1"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="0.9" fill="currentColor" stroke="none"/>',
+  building:'<rect x="4.5" y="3.5" width="10" height="17" rx="1"/><path d="M14.5 10h5v10.5h-5"/><path d="M7.5 7h1.5M11 7h1.5M7.5 10.5h1.5M11 10.5h1.5M7.5 14h1.5M11 14h1.5"/>'
+};
+function icon(name, cls){ return '<svg class="icon '+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+(ICONS[name]||ICONS.circle)+'</svg>'; }
+
+/* ============================================================
+   STATE
+   ============================================================ */
+function generateId(){
+  var id;
+  do { id = "P-" + (1000 + Math.floor(Math.random()*9000)); } while (consultations.some(function(c){return c.id===id;}));
+  return id;
+}
+function emptyDraft(){
+  return {
+    id: generateId(), age:"", sex:"", weight:"", name:"",
+    ageFromUhi:false, sexFromUhi:false,
+    uhi:{ status:"idle", abhaId:"", name:"", fetchedAt:null, records:[], allergy:null, lastVisit:null, weak:false },
+    vitals:{temp:"",bpSys:"",bpDia:"",hr:"",spo2:"",glucose:"",glucoseContext:"random",resp:"",height:""},
+    symptoms:[], symptomSeverity:{}, otherSymptom:"",
+    history:[], otherHistory:"", historySource:{},
+    observations:"",
+    priority:"routine", priorityReasons:[], overridden:false, overrideReason:""
+  };
+}
+
+var MAX_RETRIES = 3;
+var ACK_TIMEOUT_MS = 4000;
+var SERIAL_BAUD = 115200;
+
+var state = {
+  screen:"home", wizardStep:1, draft: emptyDraft(),
+  previousScreen:null, activeId:null,
+  modal:null, toast:null,
+  demoCommStatus:"offline", pendingOfflineIds:[], pendingConsultation:null,
+  sendState:"IDLE", sendIsDemo:false, inFlight:{}, processedResponses:{},
+  serial:{ supported:(typeof navigator!=="undefined" && "serial" in navigator), port:null, reader:null, writer:null,
+    readableStreamClosed:null, writableStreamClosed:null, connState:"disconnected", buffer:"" },
+  debug:{ open:false, lastTx:"", lastRx:"", lastType:"", lastConsultationId:"", retryCount:0, lastError:"" },
+  testPingPending:false, pingTimer:null,
+  priorityComputing:false,
+  stepError:null, uhiError:null, showAddHistory:false, patientSearch:"", symptomSearch:"", language:"en"
+};
+var toastTimer = null;
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+function escapeHtml(str){
+  if(str===null || str===undefined) return "";
+  return String(str).replace(/[&<>"']/g, function(m){
+    return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[m];
+  });
+}
+function setPath(obj, path, value){
+  var parts = path.split(".");
+  var cur = obj;
+  for(var i=0;i<parts.length-1;i++){ cur = cur[parts[i]]; }
+  cur[parts[parts.length-1]] = value;
+}
+function sameDay(a,b){ return a.getDate()===b.getDate() && a.getMonth()===b.getMonth() && a.getFullYear()===b.getFullYear(); }
+function formatTime(d){
+  var h = d.getHours(); var m = String(d.getMinutes()).padStart(2,"0");
+  var ap = h>=12 ? "PM" : "AM"; h = h % 12; if(h===0) h = 12;
+  return h+":"+m+" "+ap;
+}
+function formatNow(){
+  var d = new Date();
+  return d.toLocaleDateString("en-IN",{day:"2-digit",month:"short"}) + " · " + formatTime(d);
+}
+function formatRelative(date){
+  var n = new Date();
+  var diffMin = Math.round((n-date)/60000);
+  if(diffMin < 1) return "Just now";
+  if(diffMin < 60) return diffMin + " min ago";
+  if(sameDay(date,n)) return "Today, " + formatTime(date);
+  var yest = new Date(n); yest.setDate(yest.getDate()-1);
+  if(sameDay(date,yest)) return "Yesterday, " + formatTime(date);
+  var diffD = Math.round((n-date)/86400000);
+  return diffD + " days ago";
+}
+function priorityMeta(level){
+  if(level==="emergency") return {title:"Emergency", subtitle:"Immediate clinical review recommended."};
+  if(level==="priority") return {title:"Priority", subtitle:"Doctor review recommended soon."};
+  return {title:"Routine", subtitle:"Normal consultation workflow."};
+}
+function priorityDotIcon(level){
+  var map = {emergency:"alert-triangle", priority:"alert-circle", routine:"check-circle"};
+  return '<span class="p-icon p-icon-'+level+'">'+icon(map[level]||"circle")+'</span>';
+}
+function statusLabel(c){
+  switch(c.status){
+    case "waiting": return c.priority==="routine" ? "Queued" : "Waiting for doctor";
+    case "reviewing": return "Doctor reviewing";
+    case "responded": return "Doctor responded";
+    case "completed": return "Completed";
+    case "queued": return "Saved on tablet";
+    default: return "";
+  }
+}
+function commEffective(){
+  if(state.serial.connState==="connected") return {status:"connected", source:"real"};
+  if(state.serial.connState==="connecting") return {status:"connecting", source:"real"};
+  if(state.serial.connState==="error") return {status:"error", source:"real"};
+  return {status: state.demoCommStatus, source:"demo"};
+}
+function isRealSerialActive(){ return state.serial.connState==="connected"; }
+function commLabel(){
+  var e = commEffective();
+  if(e.status==="connected") return "Connected";
+  if(e.status==="connecting") return "Connecting…";
+  if(e.status==="error") return "Communication error";
+  if(e.status==="weak") return "Weak connection";
+  return "No connection";
+}
+function commIcon(){
+  var e = commEffective();
+  if(e.status==="connected") return "wifi";
+  if(e.status==="connecting") return "refresh";
+  if(e.status==="error") return "alert";
+  if(e.status==="weak") return "wifi-weak";
+  return "wifi-off";
+}
+function commClass(){
+  var e = commEffective();
+  var map = {connected:"comm-connected", connecting:"comm-weak", error:"comm-offline", weak:"comm-weak", offline:"comm-offline"};
+  return map[e.status] || "comm-offline";
+}
+function hwStateMeta(){
+  var s = state.serial.connState;
+  if(s==="connected") return {cls:"comm-connected", label:"Connected", ic:"check-circle"};
+  if(s==="connecting") return {cls:"comm-weak", label:"Connecting…", ic:"refresh"};
+  if(s==="error") return {cls:"comm-offline", label:"Communication error", ic:"alert"};
+  return {cls:"comm-offline", label:"Disconnected", ic:"wifi-off"};
+}
+function unreadCount(){ return consultations.filter(function(c){return c.unread;}).length; }
+function urgentWaitingCount(){ return consultations.filter(function(c){return c.priority==="emergency" && (c.status==="waiting"||c.status==="reviewing");}).length; }
+function draftHasData(){
+  var d = state.draft;
+  var vitalsFilled = Object.keys(d.vitals).some(function(k){ return k!=="glucoseContext" && d.vitals[k]!==""; });
+  return !!(d.age || d.name || vitalsFilled || d.symptoms.length || d.history.length || d.observations || d.otherSymptom || d.otherHistory || (d.uhi && d.uhi.status!=="idle"));
+}
+
+/* ============================================================
+   ESP32 / WEB SERIAL COMMUNICATION LAYER
+   Browser <-> USB Serial <-> ESP32 <-> UART <-> LoRa <-> ESP32 <-> Doctor
+   The browser only ever talks to its own ESP32 over serial; it never
+   touches LoRa directly. Messages are newline-delimited JSON.
+   ============================================================ */
+async function connectESP32(){
+  if(!state.serial.supported){
+    showToast("Web Serial is not supported in this browser. Use a supported Chromium-based browser.", "error");
+    return;
+  }
+  try {
+    state.serial.connState = "connecting"; render();
+    var port = await navigator.serial.requestPort();
+    await port.open({ baudRate: SERIAL_BAUD, dataBits:8, parity:"none", stopBits:1 });
+    state.serial.port = port;
+    var textDecoder = new TextDecoderStream();
+    state.serial.readableStreamClosed = port.readable.pipeTo(textDecoder.writable).catch(function(){});
+    state.serial.reader = textDecoder.readable.getReader();
+    var textEncoder = new TextEncoderStream();
+    state.serial.writableStreamClosed = textEncoder.readable.pipeTo(port.writable).catch(function(){});
+    state.serial.writer = textEncoder.writable.getWriter();
+    state.serial.buffer = "";
+    state.serial.connState = "connected";
+    state.debug.lastError = "";
+    render();
+    showToast("ESP32 connected.", "success");
+    startSerialReader();
+    flushPendingQueue();
+  } catch(err){
+    state.serial.connState = "error";
+    state.debug.lastError = (err && err.message) ? err.message : String(err);
+    render();
+    showToast("Could not connect to the ESP32.", "error");
+  }
+}
+async function disconnectESP32(){
+  try { if(state.serial.reader) await state.serial.reader.cancel(); } catch(e){}
+  try { if(state.serial.writer) await state.serial.writer.close(); } catch(e){}
+  try { if(state.serial.readableStreamClosed) await state.serial.readableStreamClosed; } catch(e){}
+  try { if(state.serial.writableStreamClosed) await state.serial.writableStreamClosed; } catch(e){}
+  try { if(state.serial.port) await state.serial.port.close(); } catch(e){}
+  state.serial.port = null; state.serial.reader = null; state.serial.writer = null; state.serial.buffer = "";
+  state.serial.connState = "disconnected";
+  render();
+  abortAllInFlight();
+}
+function handleSerialError(err){
+  state.serial.connState = "error";
+  state.debug.lastError = (err && err.message) ? err.message : String(err);
+  render();
+  abortAllInFlight();
+}
+async function startSerialReader(){
+  var linesSinceYield = 0;
+  try {
+    while(state.serial.reader){
+      var result = await state.serial.reader.read();
+      if(result.done) break;
+      state.serial.buffer += result.value;
+      if(state.serial.buffer.length > 8192){
+        state.debug.lastError = "Serial buffer overflow — discarding unparseable data (check baud rate / firmware output).";
+        state.serial.buffer = "";
+        scheduleRender();
+      }
+      var lines = state.serial.buffer.split("\n");
+      state.serial.buffer = lines.pop();
+      for(var i=0;i<lines.length;i++){
+        var line = lines[i].trim();
+        if(line) processSerialMessage(line);
+        linesSinceYield++;
+        if(linesSinceYield>=25){
+          linesSinceYield = 0;
+          await new Promise(function(r){ setTimeout(r,0); }); // let clicks/UI breathe during a heavy burst
+        }
+      }
+    }
+  } catch(err){
+    handleSerialError(err);
+    return;
+  }
+  if(state.serial.connState!=="error"){
+    state.serial.connState = "disconnected";
+    render();
+    abortAllInFlight();
+  }
+}
+async function sendSerialJSON(obj){
+  var json = JSON.stringify(obj);
+  state.debug.lastTx = json;
+  state.debug.lastType = obj.type || "";
+  if(obj.id) state.debug.lastConsultationId = obj.id;
+  if(obj.consultationId) state.debug.lastConsultationId = obj.consultationId;
+  if(!state.serial.writer) return;
+  try { await state.serial.writer.write(json + "\n"); }
+  catch(err){ handleSerialError(err); }
+}
+function processSerialMessage(line){
+  var msg;
+  try { msg = JSON.parse(line); }
+  catch(e){
+    state.debug.lastError = "Malformed message: " + line.slice(0,60);
+    return scheduleRender();
+  }
+  state.debug.lastRx = line;
+  state.debug.lastType = msg.type || "unknown";
+  if(msg.id) state.debug.lastConsultationId = msg.id;
+  if(msg.consultationId) state.debug.lastConsultationId = msg.consultationId;
+  switch(msg.type){
+    case "pong": handlePongMessage(msg); break;
+    case "ack": handleAckMessage(msg); break;
+    case "doctor_response": handleDoctorResponseMessage(msg); break;
+    case "response_ack": break;
+    case "status": break;
+    case "error": state.debug.lastError = msg.message || "ESP32 reported an error."; break;
+    default: break;
+  }
+  scheduleRender();
+}
+function handlePongMessage(){
+  if(state.testPingPending){
+    state.testPingPending = false;
+    clearTimeout(state.pingTimer);
+    showToast("ESP32 connected — communication OK.", "success");
+  }
+}
+function handleAckMessage(msg){
+  var id = msg.id || msg.consultationId;
+  var entry = state.inFlight[id];
+  if(!entry) return; // stale or duplicate ACK — already resolved, ignore safely
+  clearTimeout(entry.timer);
+  delete state.inFlight[id];
+  var c = entry.consultation;
+  c.status = "waiting";
+  if(consultations.indexOf(c)===-1) consultations.unshift(c);
+  var pi = state.pendingOfflineIds.indexOf(id); if(pi>=0) state.pendingOfflineIds.splice(pi,1);
+  if(entry.isPrimary) state.sendState = "DELIVERED";
+  showToast(entry.isPrimary ? "Consultation delivered to the doctor's station." : "Queued consultation "+id+" delivered.", "success");
+}
+function handleDoctorResponseMessage(msg){
+  var key = (msg.consultationId||"") + "|" + (msg.timestamp||"");
+  sendSerialJSON({type:"response_ack", version:1, consultationId: msg.consultationId, status:"received"});
+  if(state.processedResponses[key]) return; // already handled this exact response
+  state.processedResponses[key] = true;
+  var c = consultations.filter(function(x){ return x.id===msg.consultationId; })[0];
+  if(!c){ state.debug.lastError = "Doctor response for unknown consultation "+msg.consultationId; return; }
+  c.doctorResponse = {
+    assessment: msg.assessment || "",
+    measures: msg.recommendations || [],
+    prescriptions: msg.prescriptions || [],
+    medicineLog: (msg.prescriptions||[]).map(function(p){ return {name: p.medicine || p.name || "Medicine", given:false}; }),
+    followUp: msg.followUp || "",
+    referral: msg.referral || null,
+    doctorName: (msg.doctor && msg.doctor.name) || ""
+  };
+  c.status = "responded";
+  c.unread = true;
+  showToast("Doctor responded — "+c.id, "success");
+}
+function abortAllInFlight(){
+  Object.keys(state.inFlight).forEach(function(id){ resolveInFlightAsFailed(id); });
+}
+function armAckTimeout(id){
+  var entry = state.inFlight[id];
+  if(!entry) return;
+  clearTimeout(entry.timer);
+  entry.timer = setTimeout(function(){
+    var e = state.inFlight[id];
+    if(!e) return;
+    if(!isRealSerialActive()){ resolveInFlightAsFailed(id); return; }
+    e.retries++;
+    state.debug.retryCount = e.retries;
+    if(e.retries > MAX_RETRIES){
+      resolveInFlightAsFailed(id);
+    } else {
+      if(e.isPrimary) state.sendState = "RETRYING";
+      render();
+      sendSerialJSON(e.payload);
+      if(e.isPrimary) state.sendState = "WAITING_FOR_ACK";
+      render();
+      armAckTimeout(id);
+    }
+  }, ACK_TIMEOUT_MS);
+}
+function resolveInFlightAsFailed(id){
+  var entry = state.inFlight[id];
+  if(!entry) return;
+  clearTimeout(entry.timer);
+  delete state.inFlight[id];
+  var c = entry.consultation;
+  if(entry.isPrimary){
+    state.sendState = "FAILED"; render();
+    setTimeout(function(){ queueConsultationOffline(c); }, 900);
+  } else {
+    queueConsultationOffline(c);
+  }
+}
+function queueConsultationOffline(c){
+  c.status = "queued";
+  if(consultations.indexOf(c)===-1) consultations.unshift(c);
+  if(state.pendingOfflineIds.indexOf(c.id)===-1) state.pendingOfflineIds.push(c.id);
+  if(state.pendingConsultation && state.pendingConsultation.id===c.id) state.sendState = "QUEUED_OFFLINE";
+  render();
+}
+function flushPendingQueue(){
+  var ids = state.pendingOfflineIds.slice();
+  if(!ids.length) return;
+  var usingReal = isRealSerialActive();
+  ids.forEach(function(id, idx){
+    setTimeout(function(){
+      var c = consultations.filter(function(x){ return x.id===id; })[0];
+      if(!c || c.status!=="queued") return;
+      if(isRealSerialActive()){
+        sendConsultationReal(c, true);
+      } else if(state.demoCommStatus!=="offline"){
+        c.status = "waiting";
+        var pi = state.pendingOfflineIds.indexOf(id); if(pi>=0) state.pendingOfflineIds.splice(pi,1);
+        render();
+      }
+    }, idx*550);
+  });
+  if(!usingReal && state.demoCommStatus!=="offline"){
+    setTimeout(function(){
+      showToast(ids.length+" saved consultation"+(ids.length>1?"s":"")+" sent automatically.", "success");
+    }, ids.length*550 + 150);
+  }
+}
+function buildConsultationPayload(c){
+  var payload = { type:"consultation", version:1, id:c.id, timestamp:new Date().toISOString() };
+  var patient = {};
+  if(c.name) patient.name = c.name;
+  if(c.age!==""&&c.age!=null&&!isNaN(Number(c.age))) patient.age = Number(c.age);
+  if(c.sex) patient.sex = c.sex;
+  if(c.weight!==""&&c.weight!=null&&!isNaN(Number(c.weight))) patient.weight = Number(c.weight);
+  if(Object.keys(patient).length) payload.patient = patient;
+
+  var v = c.vitals || {}; var vitals = {};
+  ["temp","bpSys","bpDia","hr","spo2","glucose","resp","height"].forEach(function(k){
+    if(v[k]!==""&&v[k]!=null&&!isNaN(Number(v[k]))) vitals[k] = Number(v[k]);
+  });
+  if(vitals.glucose!==undefined && v.glucoseContext) vitals.glucoseContext = v.glucoseContext;
+  if(Object.keys(vitals).length) payload.vitals = vitals;
+
+  if(c.symptoms && c.symptoms.length) payload.symptoms = c.symptoms.slice();
+  if(c.symptomSeverity && Object.keys(c.symptomSeverity).length) payload.symptomSeverity = c.symptomSeverity;
+  if(c.otherSymptom) payload.otherSymptom = c.otherSymptom;
+
+  if(c.history && c.history.length) payload.history = c.history.slice();
+  if(c.historySource && Object.keys(c.historySource).length) payload.historySource = c.historySource;
+  if(c.otherHistory) payload.otherHistory = c.otherHistory;
+
+  if(c.observations) payload.observations = c.observations;
+
+  payload.priority = c.priority || "routine";
+  if(c.priorityReasons && c.priorityReasons.length) payload.priorityReasons = c.priorityReasons.slice();
+  if(c.overridden){ payload.overridden = true; if(c.overrideReason) payload.overrideReason = c.overrideReason; }
+  if(c.uhiLinked) payload.uhi = { linked:true, abhaId: c.abhaId || "" };
+  return payload;
+}
+function sendConsultationReal(consultation, isRetryFlush){
+  if(!isRetryFlush){ state.sendState = "SENDING"; render(); }
+  var payload = buildConsultationPayload(consultation);
+  state.inFlight[consultation.id] = { retries:0, payload:payload, consultation:consultation, isPrimary: !isRetryFlush, timer:null };
+  sendSerialJSON(payload);
+  if(!isRetryFlush){ state.sendState = "WAITING_FOR_ACK"; render(); }
+  armAckTimeout(consultation.id);
+}
+function sendConsultationDemo(consultation){
+  state.sendIsDemo = true;
+  state.sendState = "PREPARING"; render();
+  var delay = state.demoCommStatus==="weak" ? 900 : 600;
+  setTimeout(function(){
+    state.sendState = "SENDING"; render();
+    setTimeout(function(){
+      state.sendState = "WAITING_FOR_ACK"; render();
+      setTimeout(function(){
+        state.sendState = "DELIVERED";
+        consultation.status = "waiting";
+        if(consultations.indexOf(consultation)===-1) consultations.unshift(consultation);
+        render();
+      }, delay);
+    }, delay);
+  }, delay);
+}
+function proceedSend(consultation){
+  state.sendIsDemo = false;
+  if(isRealSerialActive()){
+    sendConsultationReal(consultation);
+  } else if(state.demoCommStatus!=="offline"){
+    sendConsultationDemo(consultation);
+  } else {
+    state.sendState = "PREPARING"; render();
+    setTimeout(function(){ queueConsultationOffline(consultation); }, 500);
+  }
+}
+function sendPing(){
+  if(!isRealSerialActive()) return showToast("Connect the ESP32 first.", "info");
+  state.testPingPending = true;
+  clearTimeout(state.pingTimer);
+  state.pingTimer = setTimeout(function(){
+    if(state.testPingPending){ state.testPingPending = false; showToast("No response from ESP32 — check the connection.", "error"); render(); }
+  }, 3000);
+  sendSerialJSON({type:"ping", version:1});
+}
+function sendTestJson(){
+  if(!isRealSerialActive()) return showToast("Connect the ESP32 first.", "info");
+  sendSerialJSON({type:"status", version:1, note:"SetuCare test message", ts:new Date().toISOString()});
+  showToast("Test JSON sent — check the debug panel or Serial Monitor.", "info");
+}
+
+/* ============================================================
+   VITAL VALIDATION
+   ============================================================ */
+function vitalStatus(field, val, ctx){
+  if(val==="" || val===null || val===undefined) return {state:"empty", msg:""};
+  var n = Number(val);
+  if(Number.isNaN(n)) return {state:"invalid", msg:"Please enter a number."};
+  switch(field){
+    case "temp":
+      if(n<30||n>45) return {state:"invalid", msg:"Enter a value between 30–45°C."};
+      if(n>=38.5||n<35.5) return {state:"suspicious", msg:"Please verify this reading."};
+      return {state:"valid", msg:"Reading recorded."};
+    case "bpSys":
+      if(n<50||n>260) return {state:"invalid", msg:"Enter a valid systolic value."};
+      if(n>=140||n<90) return {state:"suspicious", msg:"Please verify this reading."};
+      return {state:"valid", msg:"Reading recorded."};
+    case "bpDia":
+      if(n<30||n>160) return {state:"invalid", msg:"Enter a valid diastolic value."};
+      if(n>=90||n<60) return {state:"suspicious", msg:"Please verify this reading."};
+      return {state:"valid", msg:"Reading recorded."};
+    case "hr":
+      if(n<20||n>250) return {state:"invalid", msg:"Enter a valid heart rate."};
+      if(n>120||n<50) return {state:"suspicious", msg:"Please verify this reading."};
+      return {state:"valid", msg:"Reading recorded."};
+    case "spo2":
+      if(n<50||n>100) return {state:"invalid", msg:"Enter a value between 50–100%."};
+      if(n<94) return {state:"suspicious", msg:"Please verify this reading."};
+      return {state:"valid", msg:"Reading recorded."};
+    case "glucose":
+      if(n<20||n>700) return {state:"invalid", msg:"Enter a valid glucose value."};
+      var highCut = ctx==="fasting" ? 126 : 200;
+      if(n>=highCut||n<70) return {state:"suspicious", msg:"Please verify this reading."};
+      return {state:"valid", msg:"Reading recorded."};
+    case "resp":
+      if(n<5||n>80) return {state:"invalid", msg:"Enter a valid breathing rate."};
+      if(n>24||n<10) return {state:"suspicious", msg:"Please verify this reading."};
+      return {state:"valid", msg:"Reading recorded."};
+    case "height":
+      if(n<30||n>250) return {state:"invalid", msg:"Enter a valid height."};
+      return {state:"valid", msg:"Reading recorded."};
+    default: return {state:"valid", msg:""};
+  }
+}
+
+/* ============================================================
+   PRIORITY ASSISTANT (demo logic only — not clinical software)
+   ============================================================ */
+function computePriority(draft){
+  var v = draft.vitals || {}; var symptoms = draft.symptoms || []; var history = draft.history || [];
+  var reasons = []; var level = "routine";
+  function bump(lvl, reason){
+    reasons.push(reason);
+    if(lvl==="emergency") level = "emergency";
+    else if(lvl==="priority" && level!=="emergency") level = "priority";
+  }
+  if(v.spo2!==""){ var s=Number(v.spo2); if(!Number.isNaN(s)){ if(s<90) bump("emergency","Oxygen level is very low (SpO₂ below 90%)"); else if(s<94) bump("priority","Oxygen level is lower than normal"); } }
+  if(v.temp!==""){ var t=Number(v.temp); if(!Number.isNaN(t)){ if(t>=40) bump("emergency","Body temperature is very high"); else if(t>=38.5) bump("priority","High fever"); } }
+  if(v.bpSys!=="" || v.bpDia!==""){
+    var sys=Number(v.bpSys), dia=Number(v.bpDia);
+    if((!Number.isNaN(sys) && (sys>=180||sys<80)) || (!Number.isNaN(dia) && dia>=110)) bump("emergency","Blood pressure reading needs urgent attention");
+    else if((!Number.isNaN(sys) && sys>=140) || (!Number.isNaN(dia) && dia>=90)) bump("priority","Blood pressure is higher than normal");
+  }
+  if(v.hr!==""){ var hr=Number(v.hr); if(!Number.isNaN(hr)){ if(hr>140||hr<40) bump("emergency","Heart rate is far outside the normal range"); else if(hr>120||hr<50) bump("priority","Heart rate is outside the normal range"); } }
+  if(v.resp!==""){ var r=Number(v.resp); if(!Number.isNaN(r)){ if(r>32) bump("emergency","Breathing rate is very high"); else if(r>24||r<10) bump("priority","Breathing rate is outside the normal range"); } }
+  if(symptoms.indexOf("Difficulty breathing")>=0) bump("emergency","Difficulty breathing reported");
+  if(symptoms.indexOf("Seizure")>=0) bump("emergency","Seizure reported");
+  if(symptoms.indexOf("Fainting")>=0) bump("priority","Fainting reported");
+  if(symptoms.indexOf("Chest discomfort")>=0) bump("priority","Chest discomfort reported");
+  if(symptoms.indexOf("Confusion")>=0) bump("priority","Confusion reported");
+  if(history.indexOf("Pregnancy")>=0 && level!=="routine") reasons.push("Pregnancy noted along with the findings above");
+  if(reasons.length===0) reasons.push("No concerning readings or symptoms were identified.");
+  return {level:level, reasons:reasons};
+}
+
+/* ============================================================
+   RENDER — layout pieces
+   ============================================================ */
+function renderSidebar(){
+  var items = [
+    {id:"home", label:"Home", icon:"home"},
+    {id:"wizard", label:"New Patient", icon:"plus"},
+    {id:"patients", label:"Patients", icon:"user"},
+    {id:"messages", label:"Messages", icon:"inbox"},
+    {id:"settings", label:"Settings", icon:"settings"}
+  ];
+  var activeTop = state.screen==="wizard" ? "wizard"
+    : state.screen==="patientDetail" ? "patients"
+    : state.screen==="doctorResponse" ? "messages"
+    : state.screen==="sending" ? "wizard"
+    : state.screen;
+  var urgent = urgentWaitingCount();
+  var html = '<nav class="sidebar" aria-label="Main navigation">';
+  html += '<div class="sidebar-brand"><span class="brand-mark">'+icon("cross")+'</span><span class="brand-name">SetuCare</span></div>';
+  html += '<div class="sidebar-nav">';
+  items.forEach(function(it){
+    html += '<button class="nav-item '+(activeTop===it.id?'active':'')+'" data-action="nav" data-target="'+it.id+'">';
+    html += icon(it.icon)+'<span>'+it.label+'</span>';
+    if(it.id==="messages" && urgent>0) html += '<span class="nav-badge">'+urgent+'</span>';
+    html += '</button>';
+  });
+  html += '</div>';
+  html += '<div class="sidebar-footer"><div class="sidebar-comm '+commClass()+'">'+icon(commIcon())+'<span>'+commLabel()+'</span></div></div>';
+  html += '</nav>';
+  return html;
+}
+function renderBottomNav(){
+  var items = [
+    {id:"home", label:"Home", icon:"home"},
+    {id:"wizard", label:"New", icon:"plus"},
+    {id:"patients", label:"Patients", icon:"user"},
+    {id:"messages", label:"Messages", icon:"inbox"},
+    {id:"settings", label:"Settings", icon:"settings"}
+  ];
+  var activeTop = state.screen==="wizard" ? "wizard"
+    : state.screen==="patientDetail" ? "patients"
+    : state.screen==="doctorResponse" ? "messages"
+    : state.screen==="sending" ? "wizard"
+    : state.screen;
+  var html = "";
+  items.forEach(function(it){
+    html += '<button class="nav-item '+(activeTop===it.id?'active':'')+'" data-action="nav" data-target="'+it.id+'">'+icon(it.icon)+'<span>'+it.label+'</span></button>';
+  });
+  return html;
+}
+function screenTitle(){
+  switch(state.screen){
+    case "home": return "Welcome, " + ANM.name.split(" ")[0];
+    case "wizard": return wizardStepTitle();
+    case "messages": return "Messages";
+    case "patients": return "Patients";
+    case "patientDetail": return "Patient details";
+    case "doctorResponse": return "Doctor response";
+    case "settings": return "Settings";
+    case "sending": return "Send consultation";
+    default: return "SetuCare";
+  }
+}
+function wizardStepTitle(){
+  var titles = ["Patient information","Patient vitals","Symptoms","Health records & notes","Priority assistant","Review consultation"];
+  return titles[state.wizardStep-1] || "New patient";
+}
+function renderHeader(){
+  var showBack = state.screen==="wizard" || state.screen==="doctorResponse" || state.screen==="patientDetail";
+  var html = '<header class="topbar">';
+  html += '<div class="topbar-left">';
+  if(showBack) html += '<button class="icon-btn" data-action="back" aria-label="Go back">'+icon("arrow-left")+'</button>';
+  html += '<div><h1 class="topbar-title">'+screenTitle()+'</h1>';
+  if(state.screen==="home") html += '<p class="topbar-sub">'+ANM.center+' · '+ANM.district+'</p>';
+  html += '</div></div>';
+  html += '<div class="topbar-right">';
+  html += '<div class="clock" id="clockDisplay">'+formatNow()+'</div>';
+  var eff = commEffective();
+  html += '<button class="comm-pill '+commClass()+'" data-action="nav" data-target="settings" aria-label="Communication status — open settings">'+icon(commIcon())+'<span>'+commLabel()+(eff.source==="demo" && eff.status!=="offline" ? ' · Demo' : '')+'</span></button>';
+  html += '<button class="icon-btn bell-btn" data-action="nav" data-target="messages" aria-label="Notifications">'+icon("bell");
+  if(unreadCount()>0) html += '<span class="bell-badge">'+unreadCount()+'</span>';
+  html += '</button>';
+  html += '</div></header>';
+  return html;
+}
+
+/* ============================================================
+   RENDER — Home
+   ============================================================ */
+function renderConsultRow(c){
+  var meta = priorityMeta(c.priority);
+  return '<button class="consult-row" data-action="open-consultation" data-id="'+c.id+'">'
+    + '<div class="consult-row-left"><span class="consult-id">'+c.id+'</span><span class="consult-time">'+formatRelative(c.createdAt)+'</span></div>'
+    + '<span class="badge badge-'+c.priority+'">'+priorityDotIcon(c.priority)+' '+meta.title+'</span>'
+    + '<span class="status-text">'+statusLabel(c)+'</span>'
+    + (c.unread ? '<span class="unread-dot"></span>' : '')
+    + '</button>';
+}
+function renderHome(){
+  var counts = {emergency:0, priority:0, routine:0};
+  consultations.forEach(function(c){
+    if(c.status==="waiting" || c.status==="reviewing") counts[c.priority] = (counts[c.priority]||0) + 1;
+  });
+  var recent = consultations.slice().sort(function(a,b){ return b.createdAt-a.createdAt; }).slice(0,4);
+  var html = '';
+  html += '<div class="home-hero"><div class="home-hero-text"><h2>'+icon("stethoscope")+'Start a new consultation</h2>'
+    + '<p>Record patient details, vitals and symptoms, and send the case for doctor review.</p></div>'
+    + '<button class="btn btn-lg btn-hero" data-action="nav" data-target="wizard">'+icon("plus")+' New patient</button></div>';
+  if(state.pendingOfflineIds.length>0){
+    html += '<div class="offline-banner">'+icon("alert")
+      + '<div><strong>'+state.pendingOfflineIds.length+' consultation'+(state.pendingOfflineIds.length>1?'s':'')+' saved on this tablet.</strong> They will be sent automatically once communication is restored.</div>'
+      + '<button class="btn btn-secondary" data-action="nav" data-target="messages">View pending</button></div>';
+  }
+  html += '<div class="summary-grid">';
+  ["emergency","priority","routine"].forEach(function(level){
+    var meta = priorityMeta(level);
+    html += '<div class="summary-card summary-'+level+'"><div class="summary-top">'+priorityDotIcon(level)+'<span>'+meta.title+'</span></div>'
+      + '<div class="summary-count">'+(counts[level]||0)+'</div>'
+      + '<div class="summary-caption">'+(level==="routine" ? "routine cases" : "cases waiting for response")+'</div></div>';
+  });
+  html += '</div>';
+  html += '<h2 class="section-title">'+icon("clock")+'Recent consultations</h2>';
+  html += '<div class="consult-list">';
+  html += recent.length ? recent.map(renderConsultRow).join("") : '<div class="empty-state">'+icon("inbox")+'<p>No consultations recorded yet.</p></div>';
+  html += '</div>';
+  return html;
+}
+
+/* ============================================================
+   RENDER — Wizard
+   ============================================================ */
+function renderStepper(){
+  var steps = ["Patient","Vitals","Symptoms","Health Records","Priority","Review"];
+  var html = '<div class="stepper">';
+  steps.forEach(function(s,i){
+    var n = i+1;
+    var cls = n<state.wizardStep ? "done" : n===state.wizardStep ? "active" : "todo";
+    html += '<div class="step '+cls+'"><div class="step-dot">'+(cls==="done"?icon("check"):n)+'</div><div class="step-label">'+s+'</div></div>';
+  });
+  html += '</div>';
+  return html;
+}
+function renderUhiCard(){
+  var d = state.draft; var u = d.uhi;
+  var html = '<div class="uhi-card uhi-'+u.status+'">';
+  html += '<div class="uhi-top"><span class="uhi-tag">'+icon("link")+' ABHA Health ID <span class="uhi-tag-sub">· UHI network</span></span>';
+  if(u.status==="linked") html += '<span class="uhi-verified">'+icon("shield-check")+' Verified</span>';
+  html += '</div>';
+
+  if(u.status==="idle"){
+    html += '<p class="uhi-copy">Link the patient\u2019s ABHA health account to bring in past medical records automatically — no need to ask or note them down by hand.</p>';
+    html += '<div class="uhi-input-row"><input type="text" class="input" placeholder="ABHA number or registered mobile number" data-field="draft.uhi.abhaId" value="'+escapeHtml(u.abhaId)+'"/>';
+    html += '<button type="button" class="btn btn-primary" data-action="uhi-fetch">'+icon("search")+' Fetch records</button></div>';
+    if(state.uhiError) html += '<div class="field-error">'+state.uhiError+'</div>';
+    html += '<button type="button" class="link-btn" data-action="uhi-skip">Patient doesn\u2019t have an ABHA ID — skip</button>';
+  }
+  if(u.status==="searching"){
+    html += '<div class="uhi-searching"><div class="dot-spin"></div><span>Searching UHI network for health records…</span></div>';
+  }
+  if(u.status==="linked"){
+    html += '<div class="uhi-linked-row"><div class="uhi-avatar">'+escapeHtml(u.name?u.name.charAt(0):"?")+'</div>';
+    html += '<div class="uhi-linked-info"><div class="uhi-linked-name">'+escapeHtml(u.name)+'</div><div class="uhi-linked-meta">ABHA '+escapeHtml(maskAbha(u.abhaId))+' · Synced '+formatRelative(u.fetchedAt)+'</div></div>';
+    html += '<button type="button" class="link-btn" data-action="uhi-unlink">Unlink</button></div>';
+    if(u.weak) html += '<p class="uhi-weak-note">'+icon("wifi-weak")+' Retrieved on a weak connection — this record may be incomplete.</p>';
+    html += '<div class="uhi-summary">';
+    html += u.records.length
+      ? '<span class="uhi-summary-chip">'+icon("check-circle")+' '+u.records.length+' condition'+(u.records.length>1?'s':'')+' found</span>'
+      : '<span class="uhi-summary-chip">'+icon("check-circle")+' No prior conditions on record</span>';
+    if(u.allergy) html += '<span class="uhi-summary-chip uhi-chip-allergy">'+icon("alert-circle")+' Allergy: '+escapeHtml(u.allergy)+'</span>';
+    html += '</div>';
+    html += '<p class="uhi-hint">'+icon("lock")+' Shared from the patient\u2019s ABHA account with consent, for this consultation only. Full details appear in the Health Records step.</p>';
+  }
+  if(u.status==="unavailable"){
+    html += '<p class="uhi-copy">'+icon("wifi-off")+' UHI network unavailable right now. You can continue and enter history manually — it will sync automatically once communication is restored.</p>';
+    html += '<div class="uhi-actions"><button type="button" class="btn btn-secondary btn-sm" data-action="uhi-retry">'+icon("refresh")+' Try again</button><button type="button" class="link-btn" data-action="uhi-skip">Continue manually</button></div>';
+  }
+  if(u.status==="skipped"){
+    html += '<p class="uhi-copy">Continuing without an ABHA link. Medical history can be entered manually in the Health Records step.</p>';
+    html += '<button type="button" class="btn btn-secondary btn-sm" data-action="uhi-retry">'+icon("refresh")+' Link ABHA now</button>';
+  }
+  html += '</div>';
+  return html;
+}
+function renderWizardPatient(){
+  var d = state.draft;
+  var html = renderUhiCard();
+  html += '<div class="wizard-card"><h2 class="section-title">'+icon("id-card")+'Patient information</h2><div class="form-grid">';
+  html += '<div class="field"><label>'+icon("id-card","field-icon")+'Patient ID</label><input type="text" class="input" data-field="draft.id" value="'+escapeHtml(d.id)+'"/></div>';
+  html += '<div class="field"><label>'+icon("calendar","field-icon")+'Age (years)'+(d.ageFromUhi?' <span class="from-uhi-tag">'+icon("link")+' from ABHA</span>':'')+'</label><input type="number" min="0" max="120" class="input" data-field="draft.age" value="'+d.age+'" placeholder="e.g. 52"/>';
+  if(state.stepError) html += '<div class="field-error">'+state.stepError+'</div>';
+  html += '</div>';
+  html += '<div class="field"><label>Sex'+(d.sexFromUhi?' <span class="from-uhi-tag">'+icon("link")+' from ABHA</span>':'')+'</label><div class="pill-radio-group">';
+  ["Female","Male","Other"].forEach(function(s){
+    html += '<label class="pill-radio '+(d.sex===s?'selected':'')+'"><input type="radio" name="sex" data-action="set-field" data-field="draft.sex" data-value="'+s+'" '+(d.sex===s?'checked':'')+'/> '+s+'</label>';
+  });
+  html += '</div></div>';
+  html += '<div class="field"><label>'+icon("scale","field-icon")+'Weight (kg)</label><input type="number" step="0.1" class="input" data-field="draft.weight" value="'+d.weight+'" placeholder="e.g. 61.0"/></div>';
+  html += '<div class="field span-2"><label>'+icon("user","field-icon")+'Name or local identifier <span class="optional">(optional)</span></label><input type="text" class="input" data-field="draft.name" value="'+escapeHtml(d.name)+'" placeholder="As per local practice"/></div>';
+  html += '</div>';
+  html += '<p class="hint-text">'+icon("lock")+' Patient information is protected and only used for this consultation.</p>';
+  html += '</div>';
+  return html;
+}
+function vitalCardHtml(field, label, unit, value, extraHtml, iconName){
+  var res = vitalStatus(field, value, state.draft.vitals.glucoseContext);
+  var cls = value==="" ? "empty" : res.state;
+  var html = '<div class="vital-card vital-'+cls+'" data-vitalcard="'+field+'">';
+  html += '<div class="vital-label">'+(iconName?icon(iconName,"vital-icon"):'')+label+'</div>';
+  html += '<div class="vital-input-row"><input type="number" step="any" class="vital-input" data-field="draft.vitals.'+field+'" value="'+value+'" placeholder="--"/><span class="vital-unit">'+unit+'</span></div>';
+  if(extraHtml) html += extraHtml;
+  html += '<div class="vital-feedback fb-'+cls+'">'+(value===""?"":res.msg)+'</div>';
+  html += '</div>';
+  return html;
+}
+function bpCardHtml(v){
+  var sys=v.bpSys, dia=v.bpDia;
+  var cls = "empty", msg = "";
+  if(sys!=="" || dia!==""){
+    var rs=vitalStatus("bpSys",sys), rd=vitalStatus("bpDia",dia);
+    if(sys!=="" && rs.state==="invalid"){ cls="invalid"; msg=rs.msg; }
+    else if(dia!=="" && rd.state==="invalid"){ cls="invalid"; msg=rd.msg; }
+    else if((sys!=="" && rs.state==="suspicious") || (dia!=="" && rd.state==="suspicious")){ cls="suspicious"; msg="Please verify this reading."; }
+    else if(sys!=="" && dia!==""){ cls="valid"; msg="Reading recorded."; }
+    else { cls="empty"; msg="Enter both systolic and diastolic values."; }
+  }
+  var html = '<div class="vital-card vital-'+cls+'" data-vitalcard="bpSys">';
+  html += '<div class="vital-label">'+icon("heart","vital-icon")+'Blood pressure</div>';
+  html += '<div class="vital-input-row"><input type="number" class="vital-input small" data-field="draft.vitals.bpSys" value="'+sys+'" placeholder="Sys"/><span class="vital-sep">/</span><input type="number" class="vital-input small" data-field="draft.vitals.bpDia" value="'+dia+'" placeholder="Dia"/><span class="vital-unit">mmHg</span></div>';
+  html += '<div class="vital-feedback fb-'+cls+'">'+msg+'</div>';
+  html += '</div>';
+  return html;
+}
+function renderWizardVitals(){
+  var v = state.draft.vitals;
+  var glucoseExtra = '<div class="pill-radio-group small">';
+  ["Fasting","Random","Post-meal"].forEach(function(c){
+    var val = c.toLowerCase();
+    glucoseExtra += '<label class="pill-radio '+(v.glucoseContext===val?'selected':'')+'"><input type="radio" data-action="set-field" data-field="draft.vitals.glucoseContext" data-value="'+val+'" '+(v.glucoseContext===val?'checked':'')+'/> '+c+'</label>';
+  });
+  glucoseExtra += '</div>';
+  var html = '<div class="wizard-card"><h2 class="section-title">'+icon("activity")+'Patient vitals</h2><div class="vitals-grid">';
+  html += vitalCardHtml("temp","Body temperature","°C", v.temp, null, "thermometer");
+  html += bpCardHtml(v);
+  html += vitalCardHtml("hr","Heart rate","BPM", v.hr, null, "activity");
+  html += vitalCardHtml("spo2","SpO₂","%", v.spo2, null, "lungs");
+  html += vitalCardHtml("glucose","Blood glucose","mg/dL", v.glucose, glucoseExtra, "droplet");
+  html += vitalCardHtml("resp","Respiratory rate","breaths/min", v.resp, null, "wind");
+  html += vitalCardHtml("height","Height (optional)","cm", v.height, null, "ruler");
+  html += '</div></div>';
+  return html;
+}
+function renderWizardSymptoms(){
+  var d = state.draft;
+  var q = (state.symptomSearch||"").trim().toLowerCase();
+  var html = '<div class="wizard-card"><h2 class="section-title">'+icon("stethoscope")+'Symptoms</h2>';
+  html += '<div class="search-row"><span class="search-icon">'+icon("search")+'</span><input type="text" class="input search-input" placeholder="Search symptoms" data-field="symptomSearch" value="'+escapeHtml(state.symptomSearch||"")+'"/></div>';
+  SYMPTOM_CATEGORIES.forEach(function(cat){
+    var anyVisible = !q || cat.items.some(function(item){ return item.toLowerCase().indexOf(q)>-1; });
+    html += '<div class="symptom-category" style="'+(anyVisible?'':'display:none;')+'"><h3 class="category-title">'+icon(cat.icon)+cat.name+'</h3><div class="chip-grid">';
+    cat.items.forEach(function(item){
+      var sel = d.symptoms.indexOf(item)>=0;
+      var hidden = q && item.toLowerCase().indexOf(q)===-1;
+      html += '<button type="button" class="chip '+(sel?'selected':'')+'" style="'+(hidden?'display:none;':'')+'" data-action="toggle-symptom" data-symptom="'+item+'">'+(sel?icon("check"):symptomIcon(item))+item+'</button>';
+    });
+    html += '</div></div>';
+  });
+  html += '<div class="field"><label>Other symptom <span class="optional">(optional)</span></label><input type="text" class="input" data-field="draft.otherSymptom" value="'+escapeHtml(d.otherSymptom)+'" placeholder="Describe if not listed above"/></div>';
+  if(d.symptoms.length){
+    html += '<div class="selected-symptoms"><h3 class="category-title">'+icon("check-circle")+'Selected symptoms — severity <span class="optional">(optional)</span></h3>';
+    d.symptoms.forEach(function(s){
+      html += '<div class="severity-row"><span class="severity-symptom">'+s+'</span><div class="pill-radio-group small">';
+      ["Mild","Moderate","Severe"].forEach(function(lv){
+        html += '<button type="button" class="pill-btn '+(d.symptomSeverity[s]===lv?'selected':'')+'" data-action="set-severity" data-symptom="'+s+'" data-level="'+lv+'">'+lv+'</button>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+function renderWizardAdditional(){
+  var d = state.draft; var u = d.uhi;
+  var html = '<div class="wizard-card">';
+
+  if(u.status==="linked"){
+    html += '<div class="section-head-row"><h2 class="section-title">'+icon("clipboard")+'Medical history</h2><span class="uhi-source-badge">'+icon("link")+' Synced from UHI</span></div>';
+    if(u.records.length || u.allergy){
+      html += '<div class="uhi-records-list">';
+      u.records.forEach(function(r){
+        html += '<div class="uhi-record-card"><div class="uhi-record-main">'+icon("check-circle")+'<div><div class="uhi-record-name">'+escapeHtml(r.condition)+'</div><div class="uhi-record-meta">'+escapeHtml(r.since)+' · '+escapeHtml(r.facility)+'</div></div></div></div>';
+      });
+      if(u.allergy) html += '<div class="uhi-record-card uhi-record-allergy"><div class="uhi-record-main">'+icon("alert-circle")+'<div><div class="uhi-record-name">Allergy: '+escapeHtml(u.allergy)+'</div><div class="uhi-record-meta">Reported on ABHA record</div></div></div></div>';
+      html += '</div>';
+    } else {
+      html += '<p class="text-mute">No prior conditions found in this patient\u2019s ABHA health record.</p>';
+    }
+    if(u.lastVisit) html += '<p class="uhi-hint">'+icon("clock")+' Last recorded visit: '+escapeHtml(u.lastVisit)+'</p>';
+
+    var anmAdded = d.history.filter(function(h){ return d.historySource[h]==="anm"; });
+    if(anmAdded.length){
+      html += '<div class="uhi-added-list"><h4>Added by you today</h4><div class="tag-list">';
+      anmAdded.forEach(function(h){ html += '<span class="tag tag-anm">'+historyIcon(h)+' '+escapeHtml(h)+' <button type="button" class="tag-remove" data-action="toggle-history" data-history="'+escapeHtml(h)+'" aria-label="Remove">'+icon("cross")+'</button></span>'; });
+      html += '</div></div>';
+    }
+    html += '<button type="button" class="btn btn-secondary btn-sm" style="margin-top:14px;" data-action="toggle-add-history">'+icon("plus")+' '+(state.showAddHistory?'Hide':'Add something noticed today')+'</button>';
+    if(state.showAddHistory){
+      html += '<div class="chip-grid" style="margin-top:14px;">';
+      HISTORY_ITEMS.forEach(function(item){
+        if(item==="No known history" || d.historySource[item]==="uhi") return;
+        var sel = d.history.indexOf(item)>=0;
+        html += '<button type="button" class="chip '+(sel?'selected':'')+'" data-action="toggle-history" data-history="'+item+'">'+(sel?icon("check"):historyIcon(item))+item+'</button>';
+      });
+      html += '</div>';
+      html += '<div class="field" style="margin-top:14px;"><label>Other <span class="optional">(optional)</span></label><input type="text" class="input" data-field="draft.otherHistory" value="'+escapeHtml(d.otherHistory)+'" placeholder="Describe if not listed above"/></div>';
+    }
+  } else {
+    html += '<h2 class="section-title">'+icon("clipboard")+'Relevant medical history</h2>';
+    if(u.status==="unavailable") html += '<p class="uhi-copy" style="margin-top:-8px;">'+icon("wifi-off")+' Couldn\u2019t reach the UHI network. Enter what the patient tells you below — it can sync automatically later.</p>';
+    else if(u.status==="skipped") html += '<p class="uhi-copy" style="margin-top:-8px;">No ABHA ID linked for this patient. Enter history manually below.</p>';
+    html += '<div class="chip-grid">';
+    HISTORY_ITEMS.forEach(function(item){
+      var sel = d.history.indexOf(item)>=0;
+      html += '<button type="button" class="chip '+(sel?'selected':'')+'" data-action="toggle-history" data-history="'+item+'">'+(sel?icon("check"):historyIcon(item))+item+'</button>';
+    });
+    html += '</div>';
+    html += '<div class="field"><label>Other <span class="optional">(optional)</span></label><input type="text" class="input" data-field="draft.otherHistory" value="'+escapeHtml(d.otherHistory)+'" placeholder="Describe if not listed above"/></div>';
+  }
+
+  html += '<h2 class="section-title" style="margin-top:26px;">'+icon("edit")+'Additional observations</h2>';
+  html += '<div class="field"><label>Describe anything important you observed <span class="optional">(optional)</span></label>';
+  html += '<textarea class="input textarea" rows="4" data-field="draft.observations" placeholder="e.g. patient appears anxious, family reports...">'+escapeHtml(d.observations)+'</textarea>';
+  html += '<button type="button" class="voice-btn" data-action="toggle-voice">'+icon("mic")+' Add by voice</button></div>';
+  html += '</div>';
+  return html;
+}
+function renderWizardPriority(){
+  var d = state.draft;
+  if(state.priorityComputing){
+    return '<div class="wizard-card priority-computing"><div class="spinner"></div><h2 class="section-title">'+icon("spark")+'Priority Assistant</h2><p class="text-soft">Reviewing the information entered…</p></div>';
+  }
+  var meta = priorityMeta(d.priority);
+  var html = '<div class="wizard-card">';
+  html += '<p class="assistant-label">'+icon("spark")+' Priority Assistant</p>';
+  html += '<div class="priority-result priority-'+d.priority+'"><div class="priority-result-head">'+priorityDotIcon(d.priority)+'<h2>'+meta.title+'</h2></div>';
+  html += '<p class="priority-sub">'+meta.subtitle+'</p>';
+  html += '<p class="priority-note">This is a recommendation based on the information entered, not a diagnosis. Please use your clinical judgement.</p>';
+  html += '<div class="priority-reasons"><h4>'+(d.overridden?"Reason for change":"Reasons to review")+'</h4><ul>';
+  (d.priorityReasons||[]).forEach(function(r){ html += '<li>'+escapeHtml(r)+'</li>'; });
+  html += '</ul></div></div>';
+  html += '<div class="wizard-actions"><button class="btn btn-secondary" data-action="open-change-priority">'+icon("edit")+' Change priority</button>';
+  html += '<button class="btn btn-primary" data-action="wizard-next">Confirm &amp; continue '+icon("chevron-right")+'</button></div>';
+  html += '</div>';
+  return html;
+}
+function renderWizardReview(){
+  var d = state.draft;
+  var meta = priorityMeta(d.priority);
+  var html = '<div class="wizard-card"><h2 class="section-title">'+icon("clipboard-check")+'Review consultation</h2>';
+
+  html += '<div class="review-section"><div class="review-head"><h3>'+icon("id-card")+'Patient</h3><button class="link-btn" data-action="wizard-goto" data-step="1">'+icon("edit")+' Edit</button></div>';
+  html += '<div class="review-grid"><div><span class="rk">Patient ID</span><span class="rv">'+escapeHtml(d.id)+'</span></div>';
+  html += '<div><span class="rk">Age</span><span class="rv">'+(d.age||"—")+' yrs</span></div>';
+  html += '<div><span class="rk">Sex</span><span class="rv">'+(d.sex||"—")+'</span></div>';
+  html += '<div><span class="rk">Weight</span><span class="rv">'+(d.weight||"—")+' kg</span></div>';
+  html += '<div><span class="rk">ABHA / UHI</span><span class="rv">'+(d.uhi.status==="linked" ? (icon("link")+' Linked') : "Not linked")+'</span></div></div></div>';
+
+  html += '<div class="review-section"><div class="review-head"><h3>'+icon("activity")+'Vitals</h3><button class="link-btn" data-action="wizard-goto" data-step="2">'+icon("edit")+' Edit</button></div>';
+  html += '<div class="review-grid">';
+  html += '<div><span class="rk">Temperature</span><span class="rv">'+(d.vitals.temp||"—")+' °C</span></div>';
+  html += '<div><span class="rk">Blood pressure</span><span class="rv">'+((d.vitals.bpSys||d.vitals.bpDia)?((d.vitals.bpSys||"—")+"/"+(d.vitals.bpDia||"—")):"—")+' mmHg</span></div>';
+  html += '<div><span class="rk">Heart rate</span><span class="rv">'+(d.vitals.hr||"—")+' BPM</span></div>';
+  html += '<div><span class="rk">SpO₂</span><span class="rv">'+(d.vitals.spo2||"—")+' %</span></div>';
+  html += '<div><span class="rk">Glucose</span><span class="rv">'+(d.vitals.glucose||"—")+' mg/dL</span></div>';
+  html += '<div><span class="rk">Respiratory rate</span><span class="rv">'+(d.vitals.resp||"—")+' /min</span></div>';
+  html += '</div></div>';
+
+  html += '<div class="review-section"><div class="review-head"><h3>'+icon("stethoscope")+'Symptoms</h3><button class="link-btn" data-action="wizard-goto" data-step="3">'+icon("edit")+' Edit</button></div>';
+  if(d.symptoms.length || d.otherSymptom){
+    html += '<div class="tag-list">';
+    d.symptoms.forEach(function(s){ html += '<span class="tag">'+icon("check")+' '+s+(d.symptomSeverity[s]?(" · "+d.symptomSeverity[s]):"")+'</span>'; });
+    if(d.otherSymptom) html += '<span class="tag">'+icon("check")+' '+escapeHtml(d.otherSymptom)+'</span>';
+    html += '</div>';
+  } else { html += '<p class="text-mute">No symptoms recorded.</p>'; }
+  html += '</div>';
+
+  html += '<div class="review-section"><div class="review-head"><h3>'+icon("clipboard")+'Medical history'+(d.uhi.status==="linked"?' <span class="uhi-mini-badge">'+icon("link")+' UHI</span>':'')+'</h3><button class="link-btn" data-action="wizard-goto" data-step="4">'+icon("edit")+' Edit</button></div>';
+  if(d.history.length || d.otherHistory){
+    html += '<div class="tag-list">';
+    d.history.forEach(function(h){
+      var src = d.historySource[h];
+      html += '<span class="tag'+(src==="uhi"?' tag-uhi':' tag-anm')+'">'+historyIcon(h)+' '+escapeHtml(h)+'</span>';
+    });
+    if(d.otherHistory) html += '<span class="tag">'+icon("check")+' '+escapeHtml(d.otherHistory)+'</span>';
+    html += '</div>';
+  } else { html += '<p class="text-mute">No relevant history recorded.</p>'; }
+  if(d.uhi.allergy) html += '<p class="text-soft" style="margin-top:10px;"><strong>Allergy (from ABHA):</strong> '+escapeHtml(d.uhi.allergy)+'</p>';
+  if(d.observations) html += '<p class="text-soft" style="margin-top:10px;"><strong>Observations:</strong> '+escapeHtml(d.observations)+'</p>';
+  html += '</div>';
+
+  html += '<div class="review-section"><div class="review-head"><h3>Priority</h3><button class="link-btn" data-action="wizard-goto" data-step="5">'+icon("edit")+' Edit</button></div>';
+  html += '<span class="badge badge-'+d.priority+'">'+priorityDotIcon(d.priority)+' '+meta.title+'</span></div>';
+
+  html += '<div class="review-send"><p>Ready to send to hospital?</p><button class="btn btn-primary btn-lg" data-action="send-consultation">'+icon("send")+' Send consultation</button></div>';
+  html += '</div>';
+  return html;
+}
+function renderWizard(){
+  var stepContent = "";
+  switch(state.wizardStep){
+    case 1: stepContent = renderWizardPatient(); break;
+    case 2: stepContent = renderWizardVitals(); break;
+    case 3: stepContent = renderWizardSymptoms(); break;
+    case 4: stepContent = renderWizardAdditional(); break;
+    case 5: stepContent = renderWizardPriority(); break;
+    case 6: stepContent = renderWizardReview(); break;
+  }
+  var showFooter = state.wizardStep<=4;
+  var html = '<div class="wizard-wrap">' + renderStepper() + stepContent;
+  if(showFooter){
+    html += '<div class="wizard-footer"><button class="btn btn-ghost" data-action="wizard-back" '+(state.wizardStep===1?'disabled':'')+'>'+icon("chevron-left")+' Back</button>';
+    html += '<button class="btn btn-primary" data-action="wizard-next">Next '+icon("chevron-right")+'</button></div>';
+  }
+  html += '</div>';
+  return html;
+}
+
+/* ============================================================
+   RENDER — Sending
+   ============================================================ */
+function renderSending(){
+  var st = state.sendState;
+  var demoTag = state.sendIsDemo ? '<p class="demo-banner">'+icon("info")+' Demo simulation — not sent over real hardware.</p>' : "";
+  if(st==="DELIVERED"){
+    return '<div class="wizard-card sending-result success">'+icon("check-circle")+'<h2>'+(state.sendIsDemo?"(Demo) ":"")+'Delivered to the doctor\'s station</h2>'
+      + demoTag
+      + '<p class="text-soft">Patient '+state.pendingConsultation.id+' has been confirmed received. You will be notified when the doctor responds.</p>'
+      + '<button class="btn btn-primary" data-action="sending-done" data-target="home">Go to home</button></div>';
+  }
+  if(st==="QUEUED_OFFLINE"){
+    return '<div class="wizard-card sending-result offline">'+icon("alert")+'<h2>Communication unavailable</h2>'
+      + '<p class="text-soft">Your consultation is safely saved on this tablet. It will be sent automatically when communication is available again.</p>'
+      + '<p class="pending-count">Pending consultations: '+state.pendingOfflineIds.length+'</p>'
+      + '<button class="btn btn-primary" data-action="sending-done" data-target="messages">View pending</button></div>';
+  }
+  if(st==="FAILED"){
+    return '<div class="wizard-card sending-result offline">'+icon("alert")+'<h2>No confirmation received</h2>'
+      + '<p class="text-soft">The ESP32 did not confirm delivery after '+MAX_RETRIES+' attempts. Saving the consultation on this tablet — it will retry automatically once communication is restored.</p></div>';
+  }
+  var labels = { PREPARING:"Preparing consultation…", SENDING:"Sending to the ESP32…", WAITING_FOR_ACK:"Waiting for the doctor's station to confirm…", RETRYING:"No response yet — retrying…" };
+  var html = '<div class="wizard-card sending-progress"><h2 class="section-title">'+icon("send")+(labels[st]||"Sending consultation…")+'</h2>';
+  html += demoTag;
+  html += '<ul class="sending-steps">';
+  var stageIcons = ["id-card","send","clock"];
+  var stageLabels = ["Consultation prepared","Sent to ESP32 over USB","Confirmed by doctor's station"];
+  var stageStates = [
+    st==="PREPARING" ? "active" : "done",
+    st==="PREPARING" ? "" : (st==="SENDING" ? "active" : "done"),
+    (st==="WAITING_FOR_ACK"||st==="RETRYING") ? "active" : ((st==="PREPARING"||st==="SENDING") ? "" : "done")
+  ];
+  stageLabels.forEach(function(lab,i){
+    var cls = stageStates[i];
+    var mark = cls==="done" ? icon("check") : (cls==="active" ? '<span class="dot-spin"></span>' : icon(stageIcons[i]));
+    html += '<li class="'+cls+'">'+mark+'<span>'+lab+'</span></li>';
+  });
+  html += '</ul>';
+  if(st==="RETRYING") html += '<p class="weak-note">'+icon("refresh")+' Attempt '+(state.debug.retryCount||0)+' of '+MAX_RETRIES+'</p>';
+  html += '</div>';
+  return html;
+}
+
+/* ============================================================
+   RENDER — Messages / Patients / Details
+   ============================================================ */
+function renderMessages(){
+  var queued = consultations.filter(function(c){ return c.status==="queued"; });
+  var html = "";
+  if(queued.length){
+    html += '<div class="queued-section"><h3 class="category-title">'+icon("lock")+' Saved on this tablet (not yet sent)</h3><div class="consult-list">'+queued.map(renderConsultRow).join("")+'</div></div>';
+  }
+  var groups = [{level:"emergency", title:"Urgent cases"},{level:"priority", title:"Priority cases"},{level:"routine", title:"Routine"}];
+  groups.forEach(function(g){
+    var items = consultations.filter(function(c){ return c.priority===g.level && c.status!=="queued"; }).sort(function(a,b){ return b.createdAt-a.createdAt; });
+    if(items.length){
+      html += '<div class="msg-group"><h3 class="category-title">'+priorityDotIcon(g.level)+g.title+'</h3><div class="consult-list">'+items.map(renderConsultRow).join("")+'</div></div>';
+    }
+  });
+  if(consultations.length===0){
+    html += '<div class="empty-state">'+icon("inbox")+'<p>No consultations yet. Start a new patient to begin.</p></div>';
+  }
+  return html;
+}
+function renderPatients(){
+  var sorted = consultations.slice().sort(function(a,b){ return b.createdAt-a.createdAt; });
+  var q = (state.patientSearch||"").trim().toLowerCase();
+  var html = '<div class="search-row"><span class="search-icon">'+icon("search")+'</span><input type="text" class="input search-input" placeholder="Search by patient ID" data-field="patientSearch" value="'+escapeHtml(state.patientSearch||"")+'"/></div>';
+  html += '<div class="patient-list">';
+  sorted.forEach(function(c){
+    var hidden = q && c.id.toLowerCase().indexOf(q)===-1;
+    html += '<button class="patient-row" style="'+(hidden?'display:none;':'')+'" data-action="open-patient" data-id="'+c.id+'">';
+    html += '<div class="patient-row-left"><div class="patient-row-avatar">'+icon("id-card")+'</div>';
+    html += '<div><div class="consult-id">'+c.id+'</div><div class="consult-time">'+(c.age?c.age+' yrs · ':'')+(c.sex||'')+(c.uhiLinked?' <span class="mini-uhi-tag">'+icon("link")+' ABHA</span>':'')+'</div></div></div>';
+    html += '<div class="patient-row-right"><div class="consult-time">Last visit: '+formatRelative(c.createdAt)+'</div><span class="badge badge-'+c.priority+'">'+priorityDotIcon(c.priority)+' '+priorityMeta(c.priority).title+'</span></div>';
+    html += '</button>';
+  });
+  html += '</div>';
+  return html;
+}
+function renderPatientDetail(){
+  var c = consultations.filter(function(x){ return x.id===state.activeId; })[0];
+  if(!c) return '<div class="empty-state">Patient not found.</div>';
+  var meta = priorityMeta(c.priority);
+  var html = '<div class="wizard-card"><div class="detail-head"><div><h2>'+icon("id-card")+c.id+'</h2><p class="text-soft">'+(c.age||"—")+' yrs · '+(c.sex||"—")+' · '+(c.weight||"—")+' kg</p>';
+  if(c.uhiLinked) html += '<p class="text-soft" style="margin-top:4px;">'+icon("link")+' ABHA linked · '+escapeHtml(maskAbha(c.abhaId))+'</p>';
+  html += '</div>';
+  html += '<span class="badge badge-'+c.priority+'">'+priorityDotIcon(c.priority)+' '+meta.title+'</span></div>';
+  html += '<h3 class="category-title">'+icon("activity")+'Latest vitals</h3><div class="review-grid">';
+  html += '<div><span class="rk">Temperature</span><span class="rv">'+(c.vitals.temp||"—")+' °C</span></div>';
+  html += '<div><span class="rk">Blood pressure</span><span class="rv">'+((c.vitals.bpSys||c.vitals.bpDia)?((c.vitals.bpSys||"—")+"/"+(c.vitals.bpDia||"—")):"—")+' mmHg</span></div>';
+  html += '<div><span class="rk">Heart rate</span><span class="rv">'+(c.vitals.hr||"—")+' BPM</span></div>';
+  html += '<div><span class="rk">SpO₂</span><span class="rv">'+(c.vitals.spo2||"—")+' %</span></div>';
+  html += '</div>';
+  html += '<h3 class="category-title">'+icon("stethoscope")+'Symptoms</h3>';
+  html += c.symptoms.length ? ('<div class="tag-list">'+c.symptoms.map(function(s){return '<span class="tag">'+icon("check")+' '+s+'</span>';}).join("")+'</div>') : '<p class="text-mute">None recorded.</p>';
+  html += '<h3 class="category-title" style="margin-top:18px;">'+icon("clipboard")+'Medical history</h3>';
+  html += c.history.length ? ('<div class="tag-list">'+c.history.map(function(h){
+    var src = c.historySource && c.historySource[h];
+    return '<span class="tag'+(src==="uhi"?' tag-uhi':' tag-anm')+'">'+historyIcon(h)+' '+h+'</span>';
+  }).join("")+'</div>') : '<p class="text-mute">None recorded.</p>';
+  html += '<h3 class="category-title" style="margin-top:18px;">'+icon("calendar")+'Previous visits</h3>';
+  if(c.pastVisits && c.pastVisits.length){
+    html += '<div class="past-visits">'+c.pastVisits.map(function(pv){
+      return '<div class="past-visit-row"><span>'+pv.date+'</span><span class="badge badge-'+pv.priority+'">'+priorityMeta(pv.priority).title+'</span><span class="text-soft">'+pv.note+'</span></div>';
+    }).join("")+'</div>';
+  } else { html += '<p class="text-mute">No previous visits recorded.</p>'; }
+  html += '<div style="margin-top:18px;">';
+  if(c.doctorResponse){
+    html += '<button class="btn btn-secondary" data-action="open-consultation" data-id="'+c.id+'">'+icon("mail")+' View doctor response</button>';
+  } else {
+    html += '<p class="text-mute">'+statusLabel(c)+'</p>';
+  }
+  html += '</div></div>';
+  return html;
+}
+function renderDoctorResponse(){
+  var c = consultations.filter(function(x){ return x.id===state.activeId; })[0];
+  if(!c || !c.doctorResponse) return '<div class="empty-state">No response available yet.</div>';
+  var dr = c.doctorResponse; var meta = priorityMeta(c.priority);
+  var html = '<div class="wizard-card"><div class="detail-head"><div><h2>'+icon("mail")+'Doctor response — '+c.id+'</h2><p class="text-soft">'+meta.title+' consultation'+(dr.doctorName?' · '+escapeHtml(dr.doctorName):'')+'</p></div>';
+  html += '<span class="badge badge-'+c.priority+'">'+priorityDotIcon(c.priority)+' '+meta.title+'</span></div>';
+  html += '<div class="dr-block"><h3 class="category-title">'+icon("stethoscope")+'Doctor\'s assessment</h3><p>'+escapeHtml(dr.assessment||"—")+'</p></div>';
+  if(dr.measures && dr.measures.length){
+    html += '<div class="dr-block"><h3 class="category-title">'+icon("clipboard-check")+'Recommended measures</h3><ul class="bullet-list">'+dr.measures.map(function(m){return '<li>'+escapeHtml(m)+'</li>';}).join("")+'</ul></div>';
+  }
+  html += '<div class="dr-block"><h3 class="category-title">'+icon("pill")+'Prescription</h3>';
+  if(dr.prescriptions && dr.prescriptions.length){
+    html += '<div class="prescription-list">';
+    dr.prescriptions.forEach(function(p){
+      html += '<div class="prescription-card"><div class="rx-name">'+escapeHtml(p.medicine)+'</div><div class="review-grid">';
+      html += '<div><span class="rk">Dose</span><span class="rv">'+escapeHtml(p.dose||"—")+'</span></div>';
+      html += '<div><span class="rk">Frequency</span><span class="rv">'+escapeHtml(p.frequency||"—")+'</span></div>';
+      html += '<div><span class="rk">Duration</span><span class="rv">'+escapeHtml(p.duration||"—")+'</span></div></div>';
+      if(p.instructions) html += '<p class="text-soft" style="margin-top:10px;">'+escapeHtml(p.instructions)+'</p>';
+      html += '</div>';
+    });
+    html += '</div>';
+  } else {
+    html += '<p class="text-mute">No prescription included with this response.</p>';
+  }
+  html += '</div>';
+  if(dr.referral) html += '<div class="dr-block"><h3 class="category-title">'+icon("building")+'Referral</h3><p>'+escapeHtml(dr.referral)+'</p></div>';
+  html += '<div class="dr-block"><h3 class="category-title">'+icon("calendar")+'Follow-up</h3><p>'+escapeHtml(dr.followUp||"—")+'</p></div>';
+  if(dr.medicineLog && dr.medicineLog.length){
+    html += '<div class="dr-block"><h3 class="category-title">'+icon("pill")+'Medicine given to patient</h3><div class="med-log">';
+    dr.medicineLog.forEach(function(m,i){
+      html += '<label class="med-log-row"><input type="checkbox" data-action="toggle-medicine" data-id="'+c.id+'" data-index="'+i+'" '+(m.given?'checked':'')+'/><span>'+escapeHtml(m.name)+'</span>';
+      html += '<span class="med-status '+(m.given?'given':'')+'">'+(m.given?(icon("check")+' Given'):'Pending')+'</span></label>';
+    });
+    html += '</div></div>';
+  }
+  html += '<p class="warning-note">'+icon("alert")+' Follow the doctor\'s instructions carefully.</p>';
+  html += '</div>';
+  return html;
+}
+function renderSettings(){
+  var html = '<div class="wizard-card"><h2 class="section-title">'+icon("user")+'Health worker profile</h2><div class="review-grid">';
+  html += '<div><span class="rk">Name</span><span class="rv">'+ANM.name+'</span></div>';
+  html += '<div><span class="rk">Role</span><span class="rv">'+ANM.role+'</span></div>';
+  html += '<div><span class="rk">Health centre</span><span class="rv">'+ANM.center+'</span></div>';
+  html += '<div><span class="rk">District</span><span class="rv">'+ANM.district+'</span></div>';
+  html += '</div></div>';
+
+  html += '<div class="wizard-card"><h2 class="section-title">'+icon("link")+'ESP32 connection</h2>';
+  if(!state.serial.supported){
+    html += '<p class="text-soft">'+icon("alert")+' Web Serial is not supported in this browser. Use a supported Chromium-based browser (Chrome or Edge) to connect real hardware.</p>';
+  } else {
+    html += '<p class="text-soft">Connect the ANM laptop to the ESP32 over USB to send consultations through the real LoRa link instead of the simulation below.</p>';
+    var hw = hwStateMeta();
+    html += '<div class="hw-status-row"><span class="comm-pill '+hw.cls+'">'+icon(hw.ic)+' '+hw.label+'</span></div>';
+    html += '<div class="wizard-actions">';
+    if(state.serial.connState==="connected"){
+      html += '<button class="btn btn-secondary" data-action="disconnect-esp32">'+icon("cross")+' Disconnect</button>';
+      html += '<button class="btn btn-secondary" data-action="esp32-test-ping">'+icon("send")+' Test connection</button>';
+      html += '<button class="btn btn-ghost" data-action="esp32-test-json">'+icon("clipboard")+' Send test JSON</button>';
+    } else {
+      html += '<button class="btn btn-primary" data-action="connect-esp32">'+icon("link")+' Connect ESP32</button>';
+    }
+    html += '</div>';
+    if(state.debug.lastError) html += '<p class="field-error" style="margin-top:12px;">'+escapeHtml(state.debug.lastError)+'</p>';
+  }
+  html += '</div>';
+
+  html += '<div class="wizard-card"><h2 class="section-title">'+icon("wifi")+'Simulate connection <span class="optional">(no hardware needed)</span></h2><p class="text-soft">Used for demos when no ESP32 is connected — clearly marked as simulated wherever it drives the app.</p><div class="pill-radio-group">';
+  [["connected","Connected"],["weak","Weak connection"],["offline","No connection"]].forEach(function(pair){
+    html += '<button type="button" class="pill-btn '+(state.demoCommStatus===pair[0]?'selected':'')+'" data-action="set-comm" data-status="'+pair[0]+'">'+pair[1]+'</button>';
+  });
+  html += '</div>';
+  if(isRealSerialActive()) html += '<p class="text-mute" style="margin-top:10px;">'+icon("link")+' ESP32 is connected — the real connection is used instead of this simulation.</p>';
+  html += '</div>';
+
+  html += '<div class="wizard-card"><h2 class="section-title">'+icon("clipboard")+'Developer</h2><p class="text-soft">For hardware testing — shows raw serial traffic and connection internals.</p>';
+  html += '<button class="btn btn-secondary" data-action="toggle-debug-panel">'+icon(state.debug.open?"cross":"clipboard-check")+' '+(state.debug.open?"Hide":"Show")+' debug panel</button></div>';
+
+  html += '<div class="wizard-card"><h2 class="section-title">'+icon("globe")+'Language</h2><div class="chip-grid">';
+  LANGUAGES.forEach(function(pair){
+    html += '<button type="button" class="chip '+(state.language===pair[0]?'selected':'')+'" data-action="select-language" data-lang="'+pair[0]+'">'+pair[1]+'</button>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="wizard-card"><h2 class="section-title">'+icon("info")+'About</h2><p class="text-soft">'+icon("lock")+' Patient information is protected and stored only for consultation purposes.</p><p class="text-mute">SetuCare · Prototype v0.1 · Demo data only</p></div>';
+  return html;
+}
+
+/* ============================================================
+   RENDER — Modal & Toast
+   ============================================================ */
+function modalWrap(inner){
+  return '<div class="modal-backdrop" data-action="modal-close"><div class="modal-box" data-action="stop">'+inner+'</div></div>';
+}
+function renderModal(){
+  if(!state.modal) return "";
+  if(state.modal.type==="leave"){
+    return modalWrap('<h3>'+icon("alert")+'Leave without saving?</h3><p class="text-soft">This consultation has not been sent yet. If you leave now, your entries on this screen will be lost.</p>'
+      + '<div class="modal-actions"><button class="btn btn-ghost" data-action="confirm-leave-no">Stay</button><button class="btn btn-danger" data-action="confirm-leave-yes">Leave</button></div>');
+  }
+  if(state.modal.type==="priority"){
+    var levels = [["emergency","Emergency"],["priority","Priority"],["routine","Routine"]];
+    var inner = '<h3>'+icon("edit")+'Select priority</h3><div class="modal-priority-options">';
+    levels.forEach(function(pair){
+      inner += '<button type="button" class="priority-option priority-'+pair[0]+' '+(state.modal.level===pair[0]?'selected':'')+'" data-action="modal-select-level" data-level="'+pair[0]+'">'+priorityDotIcon(pair[0])+' '+pair[1]+'</button>';
+    });
+    inner += '</div><label class="field-label">Why are you changing the priority? <span class="optional">(optional)</span></label>';
+    inner += '<textarea class="input textarea" rows="3" data-field="modal.reason" placeholder="Explain your reasoning">'+escapeHtml(state.modal.reason||"")+'</textarea>';
+    inner += '<div class="modal-actions"><button class="btn btn-ghost" data-action="modal-close">Cancel</button><button class="btn btn-primary" data-action="modal-confirm-priority">Confirm priority</button></div>';
+    return modalWrap(inner);
+  }
+  if(state.modal.type==="status"){
+    var c = consultations.filter(function(x){ return x.id===state.modal.id; })[0];
+    if(!c) return "";
+    var inner2 = '<h3>'+icon("id-card")+c.id+'</h3><span class="badge badge-'+c.priority+'">'+priorityDotIcon(c.priority)+' '+priorityMeta(c.priority).title+'</span>';
+    inner2 += '<p class="text-soft" style="margin-top:12px;">'+statusLabel(c)+'. Submitted '+formatRelative(c.createdAt)+'.</p>';
+    inner2 += '<div class="modal-actions"><button class="btn btn-primary" data-action="modal-close">Close</button></div>';
+    return modalWrap(inner2);
+  }
+  return "";
+}
+function renderToast(){
+  if(!state.toast) return "";
+  var ic = state.toast.type==="success" ? "check-circle" : state.toast.type==="error" ? "alert" : "bell";
+  return '<div class="toast toast-'+state.toast.type+'">'+icon(ic)+'<span>'+escapeHtml(state.toast.msg)+'</span></div>';
+}
+function showToast(msg, type, duration){
+  type = type || "info"; duration = duration || 3000;
+  state.toast = {msg:msg, type:type};
+  scheduleRender();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ state.toast=null; scheduleRender(); }, duration);
+}
+
+/* ============================================================
+   ROOT RENDER
+   ============================================================ */
+var root = document.getElementById("root");
+function renderScreen(){
+  switch(state.screen){
+    case "home": return renderHome();
+    case "wizard": return renderWizard();
+    case "messages": return renderMessages();
+    case "patients": return renderPatients();
+    case "patientDetail": return renderPatientDetail();
+    case "doctorResponse": return renderDoctorResponse();
+    case "settings": return renderSettings();
+    case "sending": return renderSending();
+    default: return "";
+  }
+}
+function renderDebugPanel(){
+  if(!state.debug.open) return "";
+  var s = state.serial;
+  var rows = [
+    ["Serial support", s.supported ? "Yes" : "No (unsupported browser)"],
+    ["Connection state", s.connState],
+    ["Port connected", s.port ? "Yes" : "No"],
+    ["Baud rate", SERIAL_BAUD + " 8N1"],
+    ["Send state", state.sendState],
+    ["In-flight IDs", Object.keys(state.inFlight).join(", ") || "—"],
+    ["Retry count", String(state.debug.retryCount||0)],
+    ["Last message type", state.debug.lastType || "—"],
+    ["Last consultation ID", state.debug.lastConsultationId || "—"],
+    ["Last error", state.debug.lastError || "—"]
+  ];
+  var html = '<div class="debug-panel">';
+  html += '<div class="debug-panel-head"><h3>'+icon("clipboard")+'Serial debug</h3><button class="icon-btn" data-action="toggle-debug-panel" aria-label="Close debug panel">'+icon("cross")+'</button></div>';
+  html += '<div class="debug-rows">' + rows.map(function(r){ return '<div class="debug-row"><span>'+r[0]+'</span><b>'+escapeHtml(String(r[1]))+'</b></div>'; }).join("") + '</div>';
+  html += '<div class="debug-json-block"><span class="debug-json-label">Last transmitted</span><pre>'+escapeHtml(state.debug.lastTx || "—")+'</pre></div>';
+  html += '<div class="debug-json-block"><span class="debug-json-label">Last received</span><pre>'+escapeHtml(state.debug.lastRx || "—")+'</pre></div>';
+  html += '</div>';
+  return html;
+}
+function render(){
+  var html = "";
+  html += renderSidebar();
+  html += '<div class="main">' + renderHeader() + '<div class="screen">' + renderScreen() + '</div></div>';
+  html += renderModal();
+  html += renderToast();
+  html += renderDebugPanel();
+  html += '<div class="bottom-nav">' + renderBottomNav() + '</div>';
+  root.innerHTML = html;
+}
+var renderPending = false;
+function scheduleRender(){
+  // Coalesces bursts of renders (e.g. a chatty/misbehaving serial device flooding
+  // incoming lines) into at most one DOM rebuild per animation frame, so the UI
+  // thread never gets so busy re-rendering that clicks stop registering.
+  if(renderPending) return;
+  renderPending = true;
+  var raf = (typeof requestAnimationFrame === "function") ? requestAnimationFrame : function(cb){ return setTimeout(cb, 16); };
+  raf(function(){ renderPending = false; render(); });
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+function toggleSymptom(name){
+  var arr = state.draft.symptoms; var i = arr.indexOf(name);
+  if(i>=0) arr.splice(i,1); else arr.push(name);
+}
+function toggleHistory(name){
+  var d = state.draft; var arr = d.history; var i = arr.indexOf(name);
+  if(i>=0){ arr.splice(i,1); delete d.historySource[name]; return; }
+  if(name==="No known history"){ arr.length = 0; d.historySource = {}; arr.push(name); d.historySource[name]="anm"; return; }
+  var j = arr.indexOf("No known history"); if(j>=0){ arr.splice(j,1); delete d.historySource["No known history"]; }
+  arr.push(name); d.historySource[name] = "anm";
+}
+function uhiFetch(){
+  var d = state.draft;
+  var id = (d.uhi.abhaId||"").trim();
+  if(!id){ state.uhiError = "Enter the patient's ABHA number or mobile number to search."; return render(); }
+  state.uhiError = null;
+  d.uhi.status = "searching";
+  render();
+  var wasWeak = state.demoCommStatus==="weak";
+  var wasOffline = state.demoCommStatus==="offline";
+  var delay = wasWeak ? 1900 : 1100;
+  setTimeout(function(){
+    if(wasOffline){ d.uhi.status = "unavailable"; render(); return; }
+    var profile = mockUhiLookup(id);
+    d.uhi.status = "linked";
+    d.uhi.name = profile.name;
+    d.uhi.fetchedAt = new Date();
+    d.uhi.records = profile.records;
+    d.uhi.allergy = profile.allergy;
+    d.uhi.lastVisit = profile.lastVisit;
+    d.uhi.weak = wasWeak;
+    profile.records.forEach(function(r){
+      if(d.history.indexOf(r.condition)<0) d.history.push(r.condition);
+      d.historySource[r.condition] = "uhi";
+    });
+    if(!d.age){ d.age = String(profile.age); d.ageFromUhi = true; }
+    if(!d.sex){ d.sex = profile.sex; d.sexFromUhi = true; }
+    render();
+    showToast("Health records linked from UHI.", "success");
+  }, delay);
+}
+function startWizard(){
+  state.draft = emptyDraft(); state.wizardStep = 1; state.stepError = null; state.uhiError = null;
+  state.showAddHistory = false; state.symptomSearch = ""; state.screen = "wizard"; render();
+}
+function wizardNext(){
+  if(state.wizardStep===1 && !state.draft.age){
+    state.stepError = "Please enter the patient's age to continue.";
+    render(); return;
+  }
+  state.stepError = null;
+  var leavingStep = state.wizardStep;
+  if(state.wizardStep<6) state.wizardStep++;
+  if(leavingStep===4){
+    state.priorityComputing = true; render();
+    setTimeout(function(){
+      var r = computePriority(state.draft);
+      if(!state.draft.overridden){ state.draft.priority = r.level; state.draft.priorityReasons = r.reasons; }
+      state.priorityComputing = false; render();
+    }, 700);
+    return;
+  }
+  render();
+}
+function wizardBack(){ if(state.wizardStep>1) state.wizardStep--; render(); }
+function goNav(target){
+  if(state.screen==="wizard" && target!=="wizard" && draftHasData()){
+    state.modal = {type:"leave", pendingTarget:target}; render(); return;
+  }
+  if(target==="wizard"){ startWizard(); return; }
+  state.screen = target; render();
+}
+function goBack(){
+  if(state.screen==="wizard"){ goNav("home"); return; }
+  state.screen = state.previousScreen || "home"; render();
+}
+function openConsultation(id){
+  var c = consultations.filter(function(x){ return x.id===id; })[0];
+  if(!c) return;
+  state.activeId = id; state.previousScreen = state.screen;
+  if(c.status==="responded" || c.status==="completed"){
+    c.unread = false; state.screen = "doctorResponse"; render();
+  } else {
+    state.modal = {type:"status", id:id}; render();
+  }
+}
+function openPatientDetail(id){
+  state.activeId = id; state.previousScreen = "patients"; state.screen = "patientDetail"; render();
+}
+function toggleMedicine(id, idx){
+  var c = consultations.filter(function(x){ return x.id===id; })[0];
+  if(!c || !c.doctorResponse) return;
+  var med = c.doctorResponse.medicineLog[idx];
+  med.given = !med.given; render();
+}
+function setCommStatus(status){
+  var prev = state.demoCommStatus; state.demoCommStatus = status;
+  if(prev==="offline" && status!=="offline" && !isRealSerialActive()){
+    flushPendingQueue();
+  }
+  render();
+}
+function startSending(){
+  var d = state.draft;
+  var consultation = {
+    id: d.id || generateId(), age:d.age, sex:d.sex, weight:d.weight, name:d.name||"",
+    createdAt: new Date(),
+    vitals: JSON.parse(JSON.stringify(d.vitals)),
+    symptoms: d.symptoms.slice(), symptomSeverity: JSON.parse(JSON.stringify(d.symptomSeverity)), otherSymptom: d.otherSymptom||"",
+    history: d.history.slice(), historySource: JSON.parse(JSON.stringify(d.historySource||{})), otherHistory: d.otherHistory||"",
+    observations: d.observations||"",
+    priority: d.priority||"routine", priorityReasons: (d.priorityReasons||[]).slice(),
+    overridden: !!d.overridden, overrideReason: d.overrideReason||"",
+    uhiLinked: d.uhi && d.uhi.status==="linked", abhaId: d.uhi ? d.uhi.abhaId : "",
+    status:"sending", doctorResponse:null, unread:false, pastVisits:[]
+  };
+  state.pendingConsultation = consultation;
+  state.screen = "sending";
+  render();
+  proceedSend(consultation);
+}
+function finishSendingFlow(target){
+  var finalState = state.sendState;
+  state.draft = emptyDraft(); state.wizardStep = 1; state.pendingConsultation = null;
+  state.sendState = "IDLE"; state.sendIsDemo = false;
+  state.screen = target || "home";
+  render();
+  if(finalState==="DELIVERED") showToast("Consultation sent to the doctor's station.", "success");
+}
+function confirmPriorityChange(){
+  var level = state.modal.level; var reason = state.modal.reason || "";
+  state.draft.priority = level; state.draft.overridden = true; state.draft.overrideReason = reason;
+  state.draft.priorityReasons = [ reason ? ("ANM override: " + reason) : "Priority manually changed by the ANM." ];
+  state.modal = null; render();
+}
+
+function handleAction(ds){
+  var a = ds.action;
+  if(a==="stop") return;
+  if(a==="nav") return goNav(ds.target);
+  if(a==="back") return goBack();
+  if(a==="wizard-next") return wizardNext();
+  if(a==="wizard-back") return wizardBack();
+  if(a==="wizard-goto"){ state.wizardStep = Number(ds.step); return render(); }
+  if(a==="set-field"){ setPath(state, ds.field, ds.value); if(ds.field==="draft.sex") state.draft.sexFromUhi=false; return render(); }
+  if(a==="toggle-symptom"){ toggleSymptom(ds.symptom); return render(); }
+  if(a==="set-severity"){ state.draft.symptomSeverity[ds.symptom] = ds.level; return render(); }
+  if(a==="toggle-history"){ toggleHistory(ds.history); return render(); }
+  if(a==="uhi-fetch") return uhiFetch();
+  if(a==="uhi-skip"){ state.draft.uhi.status = "skipped"; state.uhiError = null; return render(); }
+  if(a==="uhi-retry"){ state.draft.uhi.status = "idle"; state.uhiError = null; return render(); }
+  if(a==="uhi-unlink"){
+    var d = state.draft;
+    d.history = d.history.filter(function(h){ return d.historySource[h]!=="uhi"; });
+    Object.keys(d.historySource).forEach(function(k){ if(d.historySource[k]==="uhi") delete d.historySource[k]; });
+    d.ageFromUhi = false; d.sexFromUhi = false;
+    d.uhi = { status:"idle", abhaId:"", name:"", fetchedAt:null, records:[], allergy:null, lastVisit:null, weak:false };
+    return render();
+  }
+  if(a==="toggle-add-history"){ state.showAddHistory = !state.showAddHistory; return render(); }
+  if(a==="toggle-voice"){ return showToast("Voice input isn't available in this demo.", "info"); }
+  if(a==="open-change-priority"){ state.modal = {type:"priority", level:state.draft.priority, reason:""}; return render(); }
+  if(a==="modal-select-level"){ state.modal.level = ds.level; return render(); }
+  if(a==="modal-confirm-priority") return confirmPriorityChange();
+  if(a==="modal-close"){ state.modal = null; return render(); }
+  if(a==="send-consultation") return startSending();
+  if(a==="sending-done") return finishSendingFlow(ds.target);
+  if(a==="connect-esp32") return connectESP32();
+  if(a==="disconnect-esp32") return disconnectESP32();
+  if(a==="esp32-test-ping") return sendPing();
+  if(a==="esp32-test-json") return sendTestJson();
+  if(a==="toggle-debug-panel"){ state.debug.open = !state.debug.open; return render(); }
+  if(a==="open-consultation") return openConsultation(ds.id);
+  if(a==="open-patient") return openPatientDetail(ds.id);
+  if(a==="toggle-medicine") return toggleMedicine(ds.id, Number(ds.index));
+  if(a==="set-comm") return setCommStatus(ds.status);
+  if(a==="select-language"){ state.language = ds.lang; return showToast("This demo currently supports English. More languages are coming soon.", "info"); }
+  if(a==="confirm-leave-yes"){
+    var t = state.modal.pendingTarget; state.modal = null;
+    if(t==="wizard"){ return startWizard(); }
+    state.screen = t; return render();
+  }
+  if(a==="confirm-leave-no"){ state.modal = null; return render(); }
+}
+
+function filterSymptomChips(q){
+  q = q.trim().toLowerCase();
+  var chips = root.querySelectorAll(".chip[data-symptom]");
+  chips.forEach(function(ch){
+    var txt = ch.getAttribute("data-symptom").toLowerCase();
+    ch.style.display = (!q || txt.indexOf(q)>=0) ? "" : "none";
+  });
+  var cats = root.querySelectorAll(".symptom-category");
+  cats.forEach(function(cat){
+    var anyVisible = Array.prototype.some.call(cat.querySelectorAll(".chip[data-symptom]"), function(c){ return c.style.display!=="none"; });
+    cat.style.display = anyVisible ? "" : "none";
+  });
+}
+function filterPatientsList(q){
+  q = q.trim().toLowerCase();
+  var rows = root.querySelectorAll(".patient-row");
+  rows.forEach(function(row){
+    var id = (row.getAttribute("data-id")||"").toLowerCase();
+    row.style.display = (!q || id.indexOf(q)>=0) ? "" : "none";
+  });
+}
+function patchVitalFeedback(field){
+  if(field==="bpSys" || field==="bpDia"){
+    var wrap = root.querySelector('[data-vitalcard="bpSys"]');
+    if(!wrap) return;
+    var sys = state.draft.vitals.bpSys, dia = state.draft.vitals.bpDia;
+    var cls = "empty", msg = "";
+    if(sys==="" && dia===""){ cls="empty"; msg=""; }
+    else {
+      var rs = vitalStatus("bpSys", sys), rd = vitalStatus("bpDia", dia);
+      if(sys!=="" && rs.state==="invalid"){ cls="invalid"; msg=rs.msg; }
+      else if(dia!=="" && rd.state==="invalid"){ cls="invalid"; msg=rd.msg; }
+      else if((sys!=="" && rs.state==="suspicious") || (dia!=="" && rd.state==="suspicious")){ cls="suspicious"; msg="Please verify this reading."; }
+      else if(sys!=="" && dia!==""){ cls="valid"; msg="Reading recorded."; }
+      else { cls="empty"; msg="Enter both systolic and diastolic values."; }
+    }
+    wrap.classList.remove("vital-empty","vital-valid","vital-suspicious","vital-invalid");
+    wrap.classList.add("vital-"+cls);
+    var fb = wrap.querySelector(".vital-feedback");
+    if(fb){ fb.textContent = msg; fb.className = "vital-feedback fb-"+cls; }
+    return;
+  }
+  var wrap2 = root.querySelector('[data-vitalcard="'+field+'"]');
+  if(!wrap2) return;
+  var val = state.draft.vitals[field];
+  var res = vitalStatus(field, val, state.draft.vitals.glucoseContext);
+  var cls2 = val==="" ? "empty" : res.state;
+  wrap2.classList.remove("vital-empty","vital-valid","vital-suspicious","vital-invalid");
+  wrap2.classList.add("vital-"+cls2);
+  var fb2 = wrap2.querySelector(".vital-feedback");
+  if(fb2){ fb2.textContent = val===""?"":res.msg; fb2.className = "vital-feedback fb-"+cls2; }
+}
+function handleFieldInput(el){
+  var path = el.dataset.field;
+  if(!path) return;
+  var value = el.value;
+  setPath(state, path, value);
+  if(path==="draft.age") state.draft.ageFromUhi = false;
+  if(path.indexOf("draft.vitals.")===0){
+    var field = path.split(".").pop();
+    if(field!=="glucoseContext") patchVitalFeedback(field);
+  } else if(path==="patientSearch"){
+    filterPatientsList(value);
+  } else if(path==="symptomSearch"){
+    filterSymptomChips(value);
+  }
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+root.addEventListener("click", function(e){
+  var el = e.target.closest("[data-action]");
+  if(!el) return;
+  handleAction(el.dataset);
+});
+root.addEventListener("input", function(e){
+  var el = e.target;
+  if(el && el.dataset && el.dataset.field) handleFieldInput(el);
+});
+
+render();
+setInterval(function(){
+  var el = document.getElementById("clockDisplay");
+  if(el) el.textContent = formatNow();
+}, 30000);
+
+})();
+
+/* ============================================================
+   ENHANCED SERIAL DEBUG MONITOR
+   ============================================================ */
+(function(){
+  // 1. Add a log buffer to state
+  if(!state.debug.log) state.debug.log = [];
+  var MAX_LOG = 500;
+
+  function debugLog(dir, text){
+    var entry = { dir:dir, text:text, ts: new Date() };
+    state.debug.log.push(entry);
+    if(state.debug.log.length > MAX_LOG) state.debug.log.shift();
+  }
+
+  // 2. Patch sendSerialJSON to log outgoing
+  var _origSend = sendSerialJSON;
+  sendSerialJSON = async function(obj){
+    var json = JSON.stringify(obj);
+    debugLog("TX", json);
+    return _origSend.call(this, obj);
+  };
+
+  // 3. Patch processSerialMessage to log incoming
+  var _origProcess = processSerialMessage;
+  processSerialMessage = function(line){
+    debugLog("RX", line);
+    return _origProcess.call(this, line);
+  };
+
+  // 4. Patch handleSerialError to log errors
+  var _origErr = handleSerialError;
+  handleSerialError = function(err){
+    debugLog("ERR", (err && err.message) ? err.message : String(err));
+    return _origErr.call(this, err);
+  };
+
+  // 5. Log connect / disconnect events
+  var _origConnect = connectESP32;
+  connectESP32 = async function(){
+    debugLog("SYS", "Attempting to connect to ESP32...");
+    await _origConnect.call(this);
+    if(state.serial.connState === "connected"){
+      debugLog("SYS", "ESP32 connected successfully at " + SERIAL_BAUD + " baud.");
+    } else if(state.serial.connState === "error"){
+      debugLog("ERR", "Connection failed: " + (state.debug.lastError || "unknown"));
+    }
+  };
+
+  var _origDisconnect = disconnectESP32;
+  disconnectESP32 = async function(){
+    debugLog("SYS", "Disconnecting ESP32...");
+    await _origDisconnect.call(this);
+    debugLog("SYS", "ESP32 disconnected.");
+  };
+
+  // 6. Replace the renderDebugPanel function
+  function fmtTime(d){
+    var h = d.getHours(), m = d.getMinutes(), s = d.getSeconds(), ms = d.getMilliseconds();
+    return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(ms).padStart(3,'0');
+  }
+
+  renderDebugPanel = function(){
+    if(!state.debug.open) return "";
+
+    var ser = state.serial;
+    var connClass = ser.connState==="connected" ? "ok" : ser.connState==="error" ? "off" : ser.connState==="connecting" ? "warn" : "off";
+    var connLabel = ser.connState==="connected" ? "Connected" : ser.connState==="error" ? "Error" : ser.connState==="connecting" ? "Connecting..." : "Disconnected";
+
+    var txCount = 0, rxCount = 0;
+    state.debug.log.forEach(function(e){ if(e.dir==="TX") txCount++; if(e.dir==="RX") rxCount++; });
+
+    var h = '<div class="debug-panel">';
+
+    // Header
+    h += '<div class="debug-panel-head">';
+    h += '<h3>'+icon("clipboard")+' Serial Monitor</h3>';
+    h += '<button class="icon-btn" data-action="toggle-debug-panel" aria-label="Close">'+icon("cross")+'</button>';
+    h += '</div>';
+
+    // Status bar
+    h += '<div class="debug-status-bar">';
+    h += '<div class="debug-status-chip debug-chip-'+connClass+'"><span class="debug-status-dot dot-'+connClass+'"></span> '+connLabel+'</div>';
+    h += '<div class="debug-status-chip debug-chip-info">'+SERIAL_BAUD+' 8N1</div>';
+    if(ser.supported) h += '<div class="debug-status-chip debug-chip-info">Web Serial \u2713</div>';
+    else h += '<div class="debug-status-chip debug-chip-off">No Web Serial</div>';
+    h += '</div>';
+
+    // Toolbar
+    h += '<div class="debug-toolbar">';
+    h += '<button class="debug-tool-btn" data-action="debug-clear">'+icon("trash")+' Clear</button>';
+    h += '<button class="debug-tool-btn" data-action="debug-ping">'+icon("wifi")+' Ping</button>';
+    h += '<button class="debug-tool-btn" data-action="debug-test">'+icon("send")+' Test</button>';
+    if(ser.connState!=="connected"){
+      h += '<button class="debug-tool-btn" data-action="connect-esp32">'+icon("link")+' Connect</button>';
+    } else {
+      h += '<button class="debug-tool-btn" data-action="disconnect-esp32">'+icon("unlink")+' Disconnect</button>';
+    }
+    h += '<span class="debug-counter">TX: '+txCount+' \u00b7 RX: '+rxCount+' \u00b7 Log: '+state.debug.log.length+'/'+MAX_LOG+'</span>';
+    h += '</div>';
+
+    // Log area
+    h += '<div class="debug-log-area" id="debug-log-scroll">';
+    if(state.debug.log.length === 0){
+      h += '<div class="debug-log-empty">'+icon("clipboard")+' No serial activity yet.<br>Connect the ESP32 and send a ping to get started.</div>';
+    } else {
+      state.debug.log.forEach(function(entry){
+        var cls = "log-sys";
+        var label = "SYS";
+        if(entry.dir === "TX"){ cls = "log-tx"; label = "TX \u2192"; }
+        else if(entry.dir === "RX"){ cls = "log-rx"; label = "RX \u2190"; }
+        else if(entry.dir === "ERR"){ cls = "log-err"; label = "ERR \u2716"; }
+        else { label = "SYS \u25cf"; }
+
+        // Try to pretty-format JSON
+        var body = entry.text;
+        try {
+          var parsed = JSON.parse(entry.text);
+          body = JSON.stringify(parsed, null, 2);
+        } catch(e){}
+
+        h += '<div class="debug-log-entry '+cls+'">';
+        h += '<span class="log-time">'+fmtTime(entry.ts)+'</span>';
+        h += '<span class="log-dir">'+label+'</span>';
+        h += '<div class="log-body"><pre>'+escapeHtml(body)+'</pre></div>';
+        h += '</div>';
+      });
+    }
+    h += '</div>';
+
+    // Send bar
+    var disabled = ser.connState!=="connected" ? ' disabled' : '';
+    h += '<div class="debug-send-bar">';
+    h += '<input class="debug-send-input" id="debug-send-input" type="text" placeholder="Type raw JSON to send..." data-field="__debug_send_input"'+disabled+'>';
+    h += '<button class="debug-send-btn" data-action="debug-send"'+disabled+'>Send</button>';
+    h += '</div>';
+
+    h += '</div>';
+    return h;
+  };
+
+  // 7. Wire up the action handlers
+  var _origClick;
+  document.addEventListener("click", function(e){
+    var el = e.target.closest("[data-action]");
+    if(!el) return;
+    var a = el.getAttribute("data-action");
+
+    if(a === "debug-clear"){
+      state.debug.log = [];
+      debugLog("SYS", "Log cleared.");
+      scheduleRender();
+    }
+    if(a === "debug-ping"){
+      if(!isRealSerialActive()) return showToast("Connect the ESP32 first.", "info");
+      sendSerialJSON({type:"ping", version:1});
+      showToast("Ping sent.", "info");
+    }
+    if(a === "debug-test"){
+      if(!isRealSerialActive()) return showToast("Connect the ESP32 first.", "info");
+      sendSerialJSON({type:"status", version:1, note:"SetuCare debug test", ts:new Date().toISOString()});
+      showToast("Test JSON sent.", "info");
+    }
+    if(a === "debug-send"){
+      var input = document.getElementById("debug-send-input");
+      if(!input || !input.value.trim()) return;
+      if(!isRealSerialActive()) return showToast("Connect the ESP32 first.", "info");
+      var raw = input.value.trim();
+      try {
+        var obj = JSON.parse(raw);
+        sendSerialJSON(obj);
+      } catch(e2){
+        // Send as raw text if it's not valid JSON
+        if(state.serial.writer){
+          debugLog("TX", raw);
+          state.serial.writer.write(raw + "\n");
+        }
+      }
+      input.value = "";
+      scheduleRender();
+    }
+  }, true); // use capture so we fire before the main handler can preventDefault
+
+  // 8. Handle Enter key in the send input
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Enter" && e.target && e.target.id === "debug-send-input"){
+      e.preventDefault();
+      var btn = document.querySelector('[data-action="debug-send"]');
+      if(btn) btn.click();
+    }
+  });
+
+  // 9. Auto-scroll the log after each render
+  var _origRender = render;
+  render = function(){
+    _origRender();
+    if(state.debug.open){
+      var logArea = document.getElementById("debug-log-scroll");
+      if(logArea) logArea.scrollTop = logArea.scrollHeight;
+    }
+  };
+
+})();
+
+</script>
+</body>
+</html>
