@@ -9,30 +9,17 @@ SetuCare bridges rural **Auxiliary Nurse Midwives (ANMs)** at remote sub-centres
 ---
 
 ## Table of Contents
-1. [Problem & Solution Overview](#problem--solution-overview)
-2. [System Architecture](#system-architecture)
-3. [Hardware Prototypes & Custom PCB (Rev v3)](#hardware-prototypes--custom-pcb-rev-v3)
-4. [ANM Field Assistant — Detailed Features & Screenshots](#anm-field-assistant--detailed-features--screenshots)
-5. [Doctor Station — Detailed Features & Screenshots](#doctor-station--detailed-features--screenshots)
-6. [How to Use & Navigate Both Apps (Step-by-Step)](#how-to-use--navigate-both-apps-step-by-step)
-7. [Technical Deep Dive (RF, Framing, Security & Firmware)](#technical-deep-dive)
-8. [Bill of Materials & Pinouts](#bill-of-materials--pinouts)
-9. [Firmware Flashing & Local Diagnostics](#firmware-flashing--local-diagnostics)
-10. [Repository Structure](#repository-structure)
-11. [Hackathon Demo Checklist & Verification Status](#hackathon-demo-checklist--verification-status)
-12. [License & Attributions](#license--attributions)
-
----
-
-## Problem & Solution Overview
-
-Rural hill and forest sub-centres frequently lose 4G/5G connectivity during emergencies, leaving ANMs unable to consult hospital physicians when a patient presents with severe fever, low SpO₂, hypertension, or breathing distress.
-
-**SetuCare solves this with:**
-- **Dedicated Sub-GHz LoRa Hardware:** Low-cost `SX1278` (`Ra-01` / `Ra-02`) 433 MHz modules paired with **RP2040 / Raspberry Pi Pico** (Doctor Station) and **ESP8266** (or optional **ESP32**) (ANM Field Node), plus a custom compact 4-layer USB-C RP2040-LoRa dongle PCB (`28 × 58 mm`).
-- **Zero-Install Web Serial Apps:** Two standalone HTML applications (`ANM_Encrypted.html` and `Doctor_Encrypted.html`) run directly in Chrome/Edge via the **Web Serial API** — no servers, no app store installs, no internet required.
-- **Clinical-Style Triage & Workflow:** Structured 6-step ANM consultation wizard with automatic vital-sign validation, rule-based Priority Assistant (`Emergency` / `Priority` / `Routine`), masked ABHA ID workflow, and a matching Doctor triage queue with draft saving, orders, and acknowledgement tracking.
-- **End-to-End Browser Encryption:** Frames are wrapped in **AES-256-GCM** inside the browser before crossing USB or LoRa RF, so any eavesdropping radio sees only opaque Base64 ciphertext.
+1. [System Architecture](#system-architecture)
+2. [Hardware Prototypes & Custom PCB (Rev v3)](#hardware-prototypes--custom-pcb-rev-v3)
+3. [ANM Field Assistant — Detailed Features & Screenshots](#anm-field-assistant--detailed-features--screenshots)
+4. [Doctor Station — Detailed Features & Screenshots](#doctor-station--detailed-features--screenshots)
+5. [How to Use & Navigate Both Apps (Step-by-Step)](#how-to-use--navigate-both-apps-step-by-step)
+6. [Technical Deep Dive (RF, Framing, Security & Firmware)](#technical-deep-dive)
+7. [Bill of Materials & Pinouts](#bill-of-materials--pinouts)
+8. [Firmware Flashing & Local Diagnostics](#firmware-flashing--local-diagnostics)
+9. [Repository Structure](#repository-structure)
+10. [Hackathon Demo Checklist & Verification Status](#hackathon-demo-checklist--verification-status)
+11. [License & Attributions](#license--attributions)
 
 ---
 
@@ -81,9 +68,9 @@ For a complete navigation walkthrough and judge demo script, see [docs/USER_GUID
 
 Compact direct-plug **male USB-C** dongle combining the **RP2040** MCU, **16 MB QSPI Flash**, **AP2112K-3.3** LDO, **USBLC6-2SC6** ESD protection, **Ai-Thinker Ra-01 (SX1278)** 433 MHz transceiver, ferrite-isolated `+3V3_RF` supply, and an edge-mount **50 Ω SMA** screw-type antenna connector (`J1`).
 
-| PCB Top View (`v3` Routed) | PCB Bottom View (`v3` Routed) | 3D Isometric Render (`v3`) |
+| PCB Layout (`v3` Routed) | 3D View — Top (`RP2040`, USB-C, SMA) | 3D View — Bottom (`Ra-01/02`, Flash, LDO) |
 | :---: | :---: | :---: |
-| ![PCB v3 Top](docs/images/dongle_v3_top.png) | ![PCB v3 Bottom](docs/images/dongle_v3_bottom.png) | ![PCB v3 Isometric](docs/images/dongle_v3_iso.png) |
+| ![PCB v3 Layout](docs/images/dongle_v3_pcb_layout.png) | ![PCB v3 3D Top](docs/images/dongle_v3_3d_top.png) | ![PCB v3 3D Bottom](docs/images/dongle_v3_3d_bottom.png) |
 
 - **Schematic (`A4` Landscape):** [View PDF](docs/images/schematic_a4.pdf) · [Vector SVG](hardware/exports/schematic_a4.svg)
 - **Canonical KiCad Files:** [PCB (`v3`)](hardware/setucare_rp2040_dongle_routed_v3.kicad_pcb) · [Schematic (`A4`)](hardware/setucare_rp2040_dongle_a4.kicad_sch) · [Project File](hardware/setucare_rp2040_dongle_routed_v3.kicad_pro) · [Gerbers](hardware/exports/gerbers/) · [3D STEP](hardware/exports/setucare_rp2040_dongle_routed_v3.step)
@@ -354,9 +341,9 @@ setucare-lora-github/
 │   └── images/
 │       ├── prototype_doctor_pico_ra02.jpg
 │       ├── prototype_anm_esp8266_ra02.jpg
-│       ├── dongle_v3_top.png
-│       ├── dongle_v3_bottom.png
-│       ├── dongle_v3_iso.png
+│       ├── dongle_v3_pcb_layout.png
+│       ├── dongle_v3_3d_top.png
+│       ├── dongle_v3_3d_bottom.png
 │       ├── schematic_a4.pdf
 │       └── screenshots/              # 13 multi-tab screenshots of both apps
 ├── firmware/
