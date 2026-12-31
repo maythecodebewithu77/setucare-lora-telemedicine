@@ -1,0 +1,22 @@
+Item,Qty,Designators,Category,Value,MPN,Footprint,DNP
+1,2,"C1, C2",Capacitor,15pF,GRM1555C1H150JA01D,Capacitor_SMD:C_0402_1005Metric,No
+2,1,C20,Capacitor,100pF,GRM1555C1H101JA01D,Capacitor_SMD:C_0402_1005Metric,No
+3,3,"C3, C5, C18",Capacitor,10uF,GRM21BR61C106KE15L,Capacitor_SMD:C_0805_2012Metric,No
+4,11,"C4, C6, C7, C9, C11, C12, C13, C14, C16, C17, C19",Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No
+5,2,"C8, C10",Capacitor,1uF,GRM155R61C105KA88D,Capacitor_SMD:C_0402_1005Metric,No
+6,1,Y1,Crystal,12MHz,ABM8-272-T3,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,No
+7,1,FB1,Ferrite Bead,600R@100M,BLM18PG601SN1D,Inductor_SMD:L_0603_1608Metric,No
+8,1,U1,IC / Module,AP2112K-3.3,AP2112K-3.3TRG1,Package_TO_SOT_SMD:SOT-23-5,No
+9,1,U2,IC / Module,W25Q128JVS,W25Q128JVSIQ,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,No
+10,1,U3,IC / Module,RP2040,SC0914(13),Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,No
+11,1,U4,IC / Module,Ra-01 (SX1278),Ai-Thinker Ra-01,setucare_local:Ai-Thinker-Ra-01-LoRa,No
+12,1,U5,IC / Module,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,No
+13,1,J1,RF Connector,SMA_433MHz,Amphenol 132289,Connector_Coaxial:SMA_Amphenol_132289_EdgeMount,No
+14,2,"R1, R5",Resistor,1k,RC0402FR-071KL,Resistor_SMD:R_0402_1005Metric,No
+15,1,R2,Resistor,5.1k 1%,RC0402FR-075K1L,Resistor_SMD:R_0402_1005Metric,No
+16,1,R4,Resistor,10k,RC0402FR-0710KL,Resistor_SMD:R_0402_1005Metric,No
+17,2,"R6, R7",Resistor,27R 1%,RC0402FR-0727RL,Resistor_SMD:R_0402_1005Metric,No
+18,1,R8,Resistor,0R,RC0402JR-070RL,Resistor_SMD:R_0402_1005Metric,No
+19,1,SW1,Switch,BOOT,TL3342F160QG,Button_Switch_SMD:SW_SPST_TL3342,No
+20,1,P1,USB Connector,USB_C_PLUG_M,Molex 105444-0001,setucare_local:USB_C_Plug_Molex_105444,No
+21,2,"C15, C21",Capacitor,DNP,,Capacitor_SMD:C_0402_1005Metric,Yes

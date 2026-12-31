@@ -1,0 +1,1781 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>C:\Users\svign\.gemini\antigravity\scratch\setucare-rp2040-lora-dongle\setucare_rp2040_dongle_a4.kicad_sch</source>
+    <date>2026-12-29T22:28:08</date>
+    <tool>Eeschema 10.0.3</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>SetuCare RP2040-LoRa USB-C Dongle</title>
+        <company>SetuCare Telemedicine</company>
+        <rev>1.0</rev>
+        <date>2026-12-29</date>
+        <source>setucare_rp2040_dongle_a4.kicad_sch</source>
+        <comment number="1" value="RP2040 + Ra-01 SX1278 + Molex 105444"/>
+        <comment number="2" value="4L 28x58mm | JLC04161H-7628 | 433MHz"/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>15pF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>XIN C0G load cap</description>
+      <fields>
+        <field name="MPN">GRM1555C1H150JA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">XIN C0G load cap</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM1555C1H150JA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5a8e3dac-6c35-5e56-848d-edf5d337e808</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C2">
+      <value>15pF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>XOUT C0G load cap (crystal side of R5)</description>
+      <fields>
+        <field name="MPN">GRM1555C1H150JA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">XOUT C0G load cap (crystal side of R5)</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM1555C1H150JA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>56a6a457-67f7-5f0b-a31f-a496a900a10b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C3">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>VBUS bulk input cap</description>
+      <fields>
+        <field name="MPN">GRM21BR61C106KE15L</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">VBUS bulk input cap</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM21BR61C106KE15L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8c9a31ee-d7bd-5342-be63-0e9359a9ade7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C4">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Flash bypass cap</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Flash bypass cap</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>170856c6-2c5a-55e4-b632-629e058c77da</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C5">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>+3V3 bulk output cap</description>
+      <fields>
+        <field name="MPN">GRM21BR61C106KE15L</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">+3V3 bulk output cap</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM21BR61C106KE15L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>26520e80-bc8b-58dc-a26d-58b877b5398e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C6">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c3096319-9421-590e-9f4a-bd7542dd4daa</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C7">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d30d04ce-37c9-5406-808c-f7c03a7e4bf8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C8">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 1uF</description>
+      <fields>
+        <field name="MPN">GRM155R61C105KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 1uF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R61C105KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ca32094-7e48-53ac-b1b6-c3e3a9024beb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C9">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b0963649-b2ed-5200-81b5-d75a30f0b4f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C10">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 1uF</description>
+      <fields>
+        <field name="MPN">GRM155R61C105KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 1uF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R61C105KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7a46e497-4b9d-5b9e-806d-57cecc588a1a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C11">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>189024d8-ca04-544e-af19-be439fe903c4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C12">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b7d23b0f-eed3-56ea-95e4-bdc0436ff0e3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C13">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9e90d463-d879-5ebf-8073-ae21f8753d88</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C14">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>de1af508-9f8a-5221-a9b5-c8f7abb0a3e0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C15">
+      <value>DNP</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Pi-match shunt (DNP)</description>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pi-match shunt (DNP)</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>52964a59-0d53-5635-a7d6-0b68764cdadf</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C16">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e9fba079-3357-52d3-85b6-20acd3a5627d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C17">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f68adaca-d059-5eb4-9c74-fce42500e963</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C18">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <description>+3V3_RF bulk cap</description>
+      <fields>
+        <field name="MPN">GRM21BR61C106KE15L</field>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">+3V3_RF bulk cap</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM21BR61C106KE15L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9c8184ac-e0f9-5d0f-9c58-fe00a6c43675</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C19">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100nF</description>
+      <fields>
+        <field name="MPN">GRM155R71C104KA88D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100nF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM155R71C104KA88D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8a1aeb56-0842-578b-a61b-df5d9112bdb1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C20">
+      <value>100pF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Decoupling cap 100pF</description>
+      <fields>
+        <field name="MPN">GRM1555C1H101JA01D</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Decoupling cap 100pF</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value="GRM1555C1H101JA01D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6fb68f28-a108-58ef-a4f3-68b2dbda2242</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C21">
+      <value>DNP</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <description>Pi-match shunt (DNP)</description>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Pi-match shunt (DNP)</field>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bfe6a0bf-40c0-598b-b4dd-750ebf9e709d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FB1">
+      <value>600R@100M</value>
+      <footprint>Inductor_SMD:L_0603_1608Metric</footprint>
+      <description>RF rail isolation ferrite bead</description>
+      <fields>
+        <field name="MPN">BLM18PG601SN1D</field>
+        <field name="Footprint">Inductor_SMD:L_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">RF rail isolation ferrite bead</field>
+      </fields>
+      <libsource lib="Device" part="FerriteBead" description="Ferrite bead"/>
+      <property name="MPN" value="BLM18PG601SN1D"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="L ferrite bead inductor filter"/>
+      <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cf487326-06bf-537a-a352-f777fa1a3310</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J1">
+      <value>SMA_433MHz</value>
+      <footprint>Connector_Coaxial:SMA_Amphenol_132289_EdgeMount</footprint>
+      <description>50 Ohm threaded screw-type SMA edge-mount</description>
+      <fields>
+        <field name="MPN">Amphenol 132289</field>
+        <field name="Footprint">Connector_Coaxial:SMA_Amphenol_132289_EdgeMount</field>
+        <field name="Datasheet"/>
+        <field name="Description">50 Ohm threaded screw-type SMA edge-mount</field>
+      </fields>
+      <libsource lib="Connector" part="Conn_Coaxial" description="coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"/>
+      <property name="MPN" value="Amphenol 132289"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"/>
+      <property name="ki_fp_filters" value="*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>662cc374-6bc3-5a79-90a3-d31c9b3a9615</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="P1">
+      <value>USB_C_PLUG_M</value>
+      <footprint>setucare_local:USB_C_Plug_Molex_105444</footprint>
+      <description>USB 2.0 Type-C Male Plug (Molex 105444-0001)</description>
+      <fields>
+        <field name="MPN">Molex 105444-0001</field>
+        <field name="Footprint">setucare_local:USB_C_Plug_Molex_105444</field>
+        <field name="Datasheet"/>
+        <field name="Description">USB 2.0 Type-C Male Plug (Molex 105444-0001)</field>
+      </fields>
+      <libsource lib="Connector" part="USB_C_Plug_USB2.0" description="USB 2.0-only Type-C Plug connector"/>
+      <property name="MPN" value="Molex 105444-0001"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="usb universal serial bus type-C USB2.0"/>
+      <property name="ki_fp_filters" value="USB*C*Plug*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>688026d0-bc34-5857-88f0-487b8c61a1e4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="SH"/>
+            <pin num="A1"/>
+            <pin num="A12"/>
+            <pin num="B1"/>
+            <pin num="B12"/>
+            <pin num="A4"/>
+            <pin num="A9"/>
+            <pin num="B4"/>
+            <pin num="B9"/>
+            <pin num="A5"/>
+            <pin num="B5"/>
+            <pin num="A7"/>
+            <pin num="A6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R1">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>BOOTSEL series resistor</description>
+      <fields>
+        <field name="MPN">RC0402FR-071KL</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">BOOTSEL series resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC0402FR-071KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>871eaea1-421a-5cb1-8085-643fa8e23874</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R2">
+      <value>5.1k 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>USB-C Plug Rd pull-down (A5/CC only)</description>
+      <fields>
+        <field name="MPN">RC0402FR-075K1L</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">USB-C Plug Rd pull-down (A5/CC only)</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC0402FR-075K1L"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9507cc8c-10ec-5391-b2ee-ce40a27c0903</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R4">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>QSPI CS pull-up</description>
+      <fields>
+        <field name="MPN">RC0402FR-0710KL</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">QSPI CS pull-up</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC0402FR-0710KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>51126d99-6645-5384-bea1-5c7788d68b4a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R5">
+      <value>1k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>XOUT damping resistor</description>
+      <fields>
+        <field name="MPN">RC0402FR-071KL</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">XOUT damping resistor</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC0402FR-071KL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c18b1fd2-0ae9-5343-96dd-64e7ae0220ed</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R6">
+      <value>27R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>USB D+ series termination</description>
+      <fields>
+        <field name="MPN">RC0402FR-0727RL</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">USB D+ series termination</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC0402FR-0727RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>be309bd6-ab97-5a0b-990b-5dacddbf6565</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R7">
+      <value>27R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>USB D- series termination</description>
+      <fields>
+        <field name="MPN">RC0402FR-0727RL</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">USB D- series termination</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC0402FR-0727RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b59a1727-89f2-53a0-aa76-45b9d42d68d0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R8">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <description>50 Ohm RF feed jumper</description>
+      <fields>
+        <field name="MPN">RC0402JR-070RL</field>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">50 Ohm RF feed jumper</field>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="MPN" value="RC0402JR-070RL"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>202717ba-203c-5bae-a253-7d6f63852f02</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SW1">
+      <value>BOOT</value>
+      <footprint>Button_Switch_SMD:SW_SPST_TL3342</footprint>
+      <description>SMD BOOT button (no header pins)</description>
+      <fields>
+        <field name="MPN">TL3342F160QG</field>
+        <field name="Footprint">Button_Switch_SMD:SW_SPST_TL3342</field>
+        <field name="Datasheet"/>
+        <field name="Description">SMD BOOT button (no header pins)</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="MPN" value="TL3342F160QG"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>862537eb-aeb4-5a77-b526-9364c57ee6d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U1">
+      <value>AP2112K-3.3</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <description>600mA low-dropout 3.3V LDO</description>
+      <fields>
+        <field name="MPN">AP2112K-3.3TRG1</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description">600mA low-dropout 3.3V LDO</field>
+      </fields>
+      <libsource lib="Regulator_Linear" part="AP2112K-3.3" description="600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"/>
+      <property name="MPN" value="AP2112K-3.3TRG1"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="linear regulator ldo fixed positive"/>
+      <property name="ki_fp_filters" value="SOT?23?5*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d3a8d1a-72a8-59da-8bba-0def370e58c0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U2">
+      <value>W25Q128JVS</value>
+      <footprint>Package_SO:SOIC-8_5.3x5.3mm_P1.27mm</footprint>
+      <description>16 MB Quad-SPI NOR Flash</description>
+      <fields>
+        <field name="MPN">W25Q128JVSIQ</field>
+        <field name="Footprint">Package_SO:SOIC-8_5.3x5.3mm_P1.27mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">16 MB Quad-SPI NOR Flash</field>
+      </fields>
+      <libsource lib="Memory_Flash" part="W25Q128JVS" description="128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8"/>
+      <property name="MPN" value="W25Q128JVSIQ"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="flash memory SPI QPI DTR"/>
+      <property name="ki_fp_filters" value="*SOIC*5.3x5.3mm*P1.27mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31b187ed-8aae-5793-97ce-fc27b266da93</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U3">
+      <value>RP2040</value>
+      <footprint>Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm</footprint>
+      <description>Dual-core ARM Cortex-M0+ MCU</description>
+      <fields>
+        <field name="MPN">SC0914(13)</field>
+        <field name="Footprint">Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">Dual-core ARM Cortex-M0+ MCU</field>
+      </fields>
+      <libsource lib="MCU_RaspberryPi" part="RP2040" description="A microcontroller by Raspberry Pi, Dual ARM Cortex-M0+, 133MHz, no flash, 264KB SRAM, 8 PIO state machines, VQFN-56"/>
+      <property name="MPN" value="SC0914(13)"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="RPi Pico USB QSPI I2C UART SC0914"/>
+      <property name="ki_fp_filters" value="*QFN*7x7mm?P0.4mm?EP3.2x3.2mm*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6c384c6f-7148-51d5-8b78-6220ceedf706</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="19"/>
+            <pin num="26"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="56"/>
+            <pin num="52"/>
+            <pin num="53"/>
+            <pin num="55"/>
+            <pin num="54"/>
+            <pin num="51"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="48"/>
+            <pin num="43"/>
+            <pin num="1"/>
+            <pin num="22"/>
+            <pin num="10"/>
+            <pin num="49"/>
+            <pin num="42"/>
+            <pin num="33"/>
+            <pin num="57"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="23"/>
+            <pin num="50"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U4">
+      <value>Ra-01 (SX1278)</value>
+      <footprint>setucare_local:Ai-Thinker-Ra-01-LoRa</footprint>
+      <description>Ai-Thinker Ra-01 SX1278 433 MHz LoRa module</description>
+      <fields>
+        <field name="MPN">Ai-Thinker Ra-01</field>
+        <field name="Footprint">setucare_local:Ai-Thinker-Ra-01-LoRa</field>
+        <field name="Datasheet"/>
+        <field name="Description">Ai-Thinker Ra-01 SX1278 433 MHz LoRa module</field>
+      </fields>
+      <libsource lib="RF_Module" part="Ai-Thinker-Ra-01" description="Ai-Thinker Ra-01 410-525 MHz LoRa Module, SPI interface, external antenna"/>
+      <property name="MPN" value="Ai-Thinker Ra-01"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="Ra-01 LoRa"/>
+      <property name="ki_fp_filters" value="Ai?Thinker?Ra?01*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e689ae11-6369-57f1-8895-bfff231c84ca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="15"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="9"/>
+            <pin num="16"/>
+            <pin num="1"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="10"/>
+            <pin num="11"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U5">
+      <value>USBLC6-2SC6</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-6</footprint>
+      <description>USB 2.0 ESD protection TVS array</description>
+      <fields>
+        <field name="MPN">USBLC6-2SC6</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet"/>
+        <field name="Description">USB 2.0 ESD protection TVS array</field>
+      </fields>
+      <libsource lib="Power_Protection" part="USBLC6-2SC6" description="Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"/>
+      <property name="MPN" value="USBLC6-2SC6"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="usb ethernet video"/>
+      <property name="ki_fp_filters" value="SOT?23*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c5e05969-7db4-56af-ad93-87a35ae34177</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="2"/>
+            <pin num="6"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y1">
+      <value>12MHz</value>
+      <footprint>Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <description>12 MHz crystal CL=10pF</description>
+      <fields>
+        <field name="MPN">ABM8-272-T3</field>
+        <field name="Footprint">Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet"/>
+        <field name="Description">12 MHz crystal CL=10pF</field>
+      </fields>
+      <libsource lib="Device" part="Crystal_GND24" description="Four pin crystal, GND on pins 2 and 4"/>
+      <property name="MPN" value="ABM8-272-T3"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="../../../scratch/setucare-rp2040-lora-dongle/setucare_rp2040_dongle_a4.kicad_sch"/>
+      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
+      <property name="ki_fp_filters" value="Crystal*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d709601-9797-5f71-b66a-483beafe6497</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Connector" part="Conn_Coaxial">
+      <description>coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</description>
+      <footprints>
+        <fp>*BNC*</fp>
+        <fp>*SMA*</fp>
+        <fp>*SMB*</fp>
+        <fp>*SMC*</fp>
+        <fp>*Cinch*</fp>
+        <fp>*LEMO*</fp>
+        <fp>*UMRF*</fp>
+        <fp>*MCX*</fp>
+        <fp>*U.FL*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Conn_Coaxial</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)</field>
+      </fields>
+      <pins>
+        <pin num="1" name="In" type="passive"/>
+        <pin num="2" name="Ext" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="USB_C_Plug_USB2.0">
+      <description>USB 2.0-only Type-C Plug connector</description>
+      <docs>https://www.usb.org/sites/default/files/documents/usb_type-c.zip</docs>
+      <footprints>
+        <fp>USB*C*Plug*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">P</field>
+        <field name="Value">USB_C_Plug_USB2.0</field>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.usb.org/sites/default/files/documents/usb_type-c.zip</field>
+        <field name="Description">USB 2.0-only Type-C Plug connector</field>
+      </fields>
+      <pins>
+        <pin num="A1" name="GND" type="passive"/>
+        <pin num="A4" name="VBUS" type="passive"/>
+        <pin num="A5" name="CC" type="bidirectional"/>
+        <pin num="A6" name="D+" type="bidirectional"/>
+        <pin num="A7" name="D-" type="bidirectional"/>
+        <pin num="A9" name="VBUS" type="passive"/>
+        <pin num="A12" name="GND" type="passive"/>
+        <pin num="B1" name="GND" type="passive"/>
+        <pin num="B4" name="VBUS" type="passive"/>
+        <pin num="B5" name="VCONN" type="bidirectional"/>
+        <pin num="B9" name="VBUS" type="passive"/>
+        <pin num="B12" name="GND" type="passive"/>
+        <pin num="SH" name="SHIELD" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Crystal_GND24">
+      <description>Four pin crystal, GND on pins 2 and 4</description>
+      <footprints>
+        <fp>Crystal*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal_GND24</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Four pin crystal, GND on pins 2 and 4</field>
+        <field name="KLC_S3.3">The rectangle is not a symbol body but a graphical element</field>
+        <field name="KLC_S4.1">Some pins are on 50mil grid to make the symbol small</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="G" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="G" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="FerriteBead">
+      <description>Ferrite bead</description>
+      <footprints>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+        <fp>*Ferrite*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">FerriteBead</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Ferrite bead</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="MCU_RaspberryPi" part="RP2040">
+      <description>A microcontroller by Raspberry Pi, Dual ARM Cortex-M0+, 133MHz, no flash, 264KB SRAM, 8 PIO state machines, VQFN-56</description>
+      <docs>https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf</docs>
+      <footprints>
+        <fp>*QFN*7x7mm?P0.4mm?EP3.2x3.2mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">RP2040</field>
+        <field name="Footprint">Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm</field>
+        <field name="Datasheet">https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf</field>
+        <field name="Description">A microcontroller by Raspberry Pi, Dual ARM Cortex-M0+, 133MHz, no flash, 264KB SRAM, 8 PIO state machines, VQFN-56</field>
+        <field name="KLC_S4.2_DVDD">Not a standalone power converter; internal on-chip voltage regulator for digital core supply; DVDD is the digital core power supply, should be placed next to voltage regulator output.</field>
+        <field name="KLC_S4.2_VREG_VOUT">Should be placed next to DVDD.</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IOVDD" type="power_in"/>
+        <pin num="2" name="GPIO0" type="bidirectional"/>
+        <pin num="3" name="GPIO1" type="bidirectional"/>
+        <pin num="4" name="GPIO2" type="bidirectional"/>
+        <pin num="5" name="GPIO3" type="bidirectional"/>
+        <pin num="6" name="GPIO4" type="bidirectional"/>
+        <pin num="7" name="GPIO5" type="bidirectional"/>
+        <pin num="8" name="GPIO6" type="bidirectional"/>
+        <pin num="9" name="GPIO7" type="bidirectional"/>
+        <pin num="10" name="IOVDD" type="passive"/>
+        <pin num="11" name="GPIO8" type="bidirectional"/>
+        <pin num="12" name="GPIO9" type="bidirectional"/>
+        <pin num="13" name="GPIO10" type="bidirectional"/>
+        <pin num="14" name="GPIO11" type="bidirectional"/>
+        <pin num="15" name="GPIO12" type="bidirectional"/>
+        <pin num="16" name="GPIO13" type="bidirectional"/>
+        <pin num="17" name="GPIO14" type="bidirectional"/>
+        <pin num="18" name="GPIO15" type="bidirectional"/>
+        <pin num="19" name="TESTEN" type="input"/>
+        <pin num="20" name="XIN" type="input"/>
+        <pin num="21" name="XOUT" type="output"/>
+        <pin num="22" name="IOVDD" type="passive"/>
+        <pin num="23" name="DVDD" type="power_in"/>
+        <pin num="24" name="SWCLK" type="input"/>
+        <pin num="25" name="SWDIO" type="bidirectional"/>
+        <pin num="26" name="RUN" type="input"/>
+        <pin num="27" name="GPIO16" type="bidirectional"/>
+        <pin num="28" name="GPIO17" type="bidirectional"/>
+        <pin num="29" name="GPIO18" type="bidirectional"/>
+        <pin num="30" name="GPIO19" type="bidirectional"/>
+        <pin num="31" name="GPIO20" type="bidirectional"/>
+        <pin num="32" name="GPIO21" type="bidirectional"/>
+        <pin num="33" name="IOVDD" type="passive"/>
+        <pin num="34" name="GPIO22" type="bidirectional"/>
+        <pin num="35" name="GPIO23" type="bidirectional"/>
+        <pin num="36" name="GPIO24" type="bidirectional"/>
+        <pin num="37" name="GPIO25" type="bidirectional"/>
+        <pin num="38" name="GPIO26/ADC0" type="bidirectional"/>
+        <pin num="39" name="GPIO27/ADC1" type="bidirectional"/>
+        <pin num="40" name="GPIO28/ADC2" type="bidirectional"/>
+        <pin num="41" name="GPIO29/ADC3" type="bidirectional"/>
+        <pin num="42" name="IOVDD" type="passive"/>
+        <pin num="43" name="ADC_AVDD" type="power_in"/>
+        <pin num="44" name="VREG_VIN" type="power_in"/>
+        <pin num="45" name="VREG_VOUT" type="power_out"/>
+        <pin num="46" name="USB_DM" type="bidirectional"/>
+        <pin num="47" name="USB_DP" type="bidirectional"/>
+        <pin num="48" name="USB_VDD" type="power_in"/>
+        <pin num="49" name="IOVDD" type="passive"/>
+        <pin num="50" name="DVDD" type="passive"/>
+        <pin num="51" name="QSPI_SD3" type="bidirectional"/>
+        <pin num="52" name="QSPI_SCLK" type="output"/>
+        <pin num="53" name="QSPI_SD0" type="bidirectional"/>
+        <pin num="54" name="QSPI_SD2" type="bidirectional"/>
+        <pin num="55" name="QSPI_SD1" type="bidirectional"/>
+        <pin num="56" name="~{QSPI_SS}" type="output"/>
+        <pin num="57" name="GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Memory_Flash" part="W25Q128JVS">
+      <description>128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8</description>
+      <docs>https://www.winbond.com/resource-files/w25q128jv_dtr%20revc%2003272018%20plus.pdf</docs>
+      <footprints>
+        <fp>*SOIC*5.3x5.3mm*P1.27mm*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">W25Q128JVS</field>
+        <field name="Footprint">Package_SO:SOIC-8_5.3x5.3mm_P1.27mm</field>
+        <field name="Datasheet">https://www.winbond.com/resource-files/w25q128jv_dtr%20revc%2003272018%20plus.pdf</field>
+        <field name="Description">128Mbit / 16MiB Serial Flash Memory, Standard/Dual/Quad SPI, 2.7-3.6V, SOIC-8</field>
+      </fields>
+      <pins>
+        <pin num="1" name="~{CS}" type="input"/>
+        <pin num="2" name="DO/IO_{1}" type="bidirectional"/>
+        <pin num="3" name="~{WP}/IO_{2}" type="bidirectional"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="DI/IO_{0}" type="bidirectional"/>
+        <pin num="6" name="CLK" type="input"/>
+        <pin num="7" name="~{HOLD}/~{RESET}/IO_{3}" type="bidirectional"/>
+        <pin num="8" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Power_Protection" part="USBLC6-2SC6">
+      <description>Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</description>
+      <docs>https://www.st.com/resource/en/datasheet/usblc6-2.pdf</docs>
+      <footprints>
+        <fp>SOT?23*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">USBLC6-2SC6</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-6</field>
+        <field name="Datasheet">https://www.st.com/resource/en/datasheet/usblc6-2.pdf</field>
+        <field name="Description">Very low capacitance ESD protection diode, 2 data-line, SOT-23-6</field>
+      </fields>
+      <pins>
+        <pin num="1" name="I/O1" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="I/O2" type="passive"/>
+        <pin num="4" name="I/O2" type="passive"/>
+        <pin num="5" name="VBUS" type="passive"/>
+        <pin num="6" name="I/O1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="RF_Module" part="Ai-Thinker-Ra-01">
+      <description>Ai-Thinker Ra-01 410-525 MHz LoRa Module, SPI interface, external antenna</description>
+      <docs>http://wiki.ai-thinker.com/_media/lora/docs/c047ps01a1_ra-01_product_specification_v1.1.pdf</docs>
+      <footprints>
+        <fp>Ai?Thinker?Ra?01*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Ai-Thinker-Ra-01</field>
+        <field name="Footprint">RF_Module:Ai-Thinker-Ra-01-LoRa</field>
+        <field name="Datasheet">http://wiki.ai-thinker.com/_media/lora/docs/c047ps01a1_ra-01_product_specification_v1.1.pdf</field>
+        <field name="Description">Ai-Thinker Ra-01 410-525 MHz LoRa Module, SPI interface, external antenna</field>
+      </fields>
+      <pins>
+        <pin num="1" name="ANT" type="passive"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="VDD" type="power_in"/>
+        <pin num="4" name="~{RESET}" type="input"/>
+        <pin num="5" name="DIO0" type="bidirectional"/>
+        <pin num="6" name="DIO1" type="bidirectional"/>
+        <pin num="7" name="DIO2" type="bidirectional"/>
+        <pin num="8" name="DIO3" type="bidirectional"/>
+        <pin num="9" name="GND" type="passive"/>
+        <pin num="10" name="DIO4" type="bidirectional"/>
+        <pin num="11" name="DIO5" type="bidirectional"/>
+        <pin num="12" name="SCK" type="input"/>
+        <pin num="13" name="MISO" type="output"/>
+        <pin num="14" name="MOSI" type="input"/>
+        <pin num="15" name="~{NSS}" type="input"/>
+        <pin num="16" name="GND" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Regulator_Linear" part="AP2112K-3.3">
+      <description>600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5</description>
+      <docs>https://www.diodes.com/assets/Datasheets/AP2112.pdf</docs>
+      <footprints>
+        <fp>SOT?23?5*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AP2112K-3.3</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet">https://www.diodes.com/assets/Datasheets/AP2112.pdf</field>
+        <field name="Description">600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VIN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="VOUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Switch" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Connector">
+      <uri>${KICAD10_SYMBOL_DIR}/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KICAD10_SYMBOL_DIR}/Device.kicad_sym</uri>
+    </library>
+    <library logical="MCU_RaspberryPi">
+      <uri>${KICAD10_SYMBOL_DIR}/MCU_RaspberryPi.kicad_sym</uri>
+    </library>
+    <library logical="Memory_Flash">
+      <uri>${KICAD10_SYMBOL_DIR}/Memory_Flash.kicad_sym</uri>
+    </library>
+    <library logical="Power_Protection">
+      <uri>${KICAD10_SYMBOL_DIR}/Power_Protection.kicad_sym</uri>
+    </library>
+    <library logical="RF_Module">
+      <uri>${KICAD10_SYMBOL_DIR}/RF_Module.kicad_sym</uri>
+    </library>
+    <library logical="Regulator_Linear">
+      <uri>${KICAD10_SYMBOL_DIR}/Regulator_Linear.kicad_sym</uri>
+    </library>
+    <library logical="Switch">
+      <uri>${KICAD10_SYMBOL_DIR}/Switch.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="+3V3" class="Default">
+      <node ref="C10" pin="1" pintype="passive"/>
+      <node ref="C11" pin="1" pintype="passive"/>
+      <node ref="C12" pin="1" pintype="passive"/>
+      <node ref="C13" pin="1" pintype="passive"/>
+      <node ref="C14" pin="1" pintype="passive"/>
+      <node ref="C16" pin="1" pintype="passive"/>
+      <node ref="C17" pin="1" pintype="passive"/>
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="VOUT_5" pintype="power_out"/>
+      <node ref="U2" pin="8" pinfunction="VCC_8" pintype="power_in"/>
+      <node ref="U3" pin="1" pinfunction="IOVDD_1" pintype="power_in"/>
+      <node ref="U3" pin="10" pinfunction="IOVDD_10" pintype="passive"/>
+      <node ref="U3" pin="22" pinfunction="IOVDD_22" pintype="passive"/>
+      <node ref="U3" pin="33" pinfunction="IOVDD_33" pintype="passive"/>
+      <node ref="U3" pin="42" pinfunction="IOVDD_42" pintype="passive"/>
+      <node ref="U3" pin="43" pinfunction="ADC_AVDD_43" pintype="power_in"/>
+      <node ref="U3" pin="44" pinfunction="VREG_VIN_44" pintype="power_in"/>
+      <node ref="U3" pin="48" pinfunction="USB_VDD_48" pintype="power_in"/>
+      <node ref="U3" pin="49" pinfunction="IOVDD_49" pintype="passive"/>
+    </net>
+    <net code="2" name="/+1V1" class="Default">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="C8" pin="1" pintype="passive"/>
+      <node ref="U3" pin="23" pinfunction="DVDD_23" pintype="power_in"/>
+      <node ref="U3" pin="45" pinfunction="VREG_VOUT_45" pintype="power_out"/>
+      <node ref="U3" pin="50" pinfunction="DVDD_50" pintype="passive"/>
+    </net>
+    <net code="3" name="/+3V3_RF" class="Default">
+      <node ref="C18" pin="1" pintype="passive"/>
+      <node ref="C19" pin="1" pintype="passive"/>
+      <node ref="C20" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="VDD_3" pintype="power_in"/>
+    </net>
+    <net code="4" name="/LORA_DIO0" class="Default">
+      <node ref="U3" pin="31" pinfunction="GPIO20_31" pintype="bidirectional"/>
+      <node ref="U4" pin="5" pinfunction="DIO0_5" pintype="bidirectional"/>
+    </net>
+    <net code="5" name="/LORA_DIO1" class="Default">
+      <node ref="U3" pin="34" pinfunction="GPIO22_34" pintype="bidirectional"/>
+      <node ref="U4" pin="6" pinfunction="DIO1_6" pintype="bidirectional"/>
+    </net>
+    <net code="6" name="/LORA_DIO2" class="Default">
+      <node ref="U3" pin="13" pinfunction="GPIO10_13" pintype="bidirectional"/>
+      <node ref="U4" pin="7" pinfunction="DIO2_7" pintype="bidirectional"/>
+    </net>
+    <net code="7" name="/LORA_DIO3" class="Default">
+      <node ref="U3" pin="14" pinfunction="GPIO11_14" pintype="bidirectional"/>
+      <node ref="U4" pin="8" pinfunction="DIO3_8" pintype="bidirectional"/>
+    </net>
+    <net code="8" name="/LORA_DIO4" class="Default">
+      <node ref="U3" pin="15" pinfunction="GPIO12_15" pintype="bidirectional"/>
+      <node ref="U4" pin="10" pinfunction="DIO4_10" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="/LORA_DIO5" class="Default">
+      <node ref="U3" pin="16" pinfunction="GPIO13_16" pintype="bidirectional"/>
+      <node ref="U4" pin="11" pinfunction="DIO5_11" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="/LORA_MISO" class="Default">
+      <node ref="U3" pin="27" pinfunction="GPIO16_27" pintype="bidirectional"/>
+      <node ref="U4" pin="13" pinfunction="MISO_13" pintype="output"/>
+    </net>
+    <net code="11" name="/LORA_MOSI" class="Default">
+      <node ref="U3" pin="30" pinfunction="GPIO19_30" pintype="bidirectional"/>
+      <node ref="U4" pin="14" pinfunction="MOSI_14" pintype="input"/>
+    </net>
+    <net code="12" name="/LORA_NSS" class="Default">
+      <node ref="U3" pin="28" pinfunction="GPIO17_28" pintype="bidirectional"/>
+      <node ref="U4" pin="15" pinfunction="~{NSS}_15" pintype="input"/>
+    </net>
+    <net code="13" name="/LORA_RST" class="Default">
+      <node ref="U3" pin="32" pinfunction="GPIO21_32" pintype="bidirectional"/>
+      <node ref="U4" pin="4" pinfunction="~{RESET}_4" pintype="input"/>
+    </net>
+    <net code="14" name="/LORA_SCK" class="Default">
+      <node ref="U3" pin="29" pinfunction="GPIO18_29" pintype="bidirectional"/>
+      <node ref="U4" pin="12" pinfunction="SCK_12" pintype="input"/>
+    </net>
+    <net code="15" name="/QSPI_SCLK" class="Default">
+      <node ref="U2" pin="6" pinfunction="CLK_6" pintype="input"/>
+      <node ref="U3" pin="52" pinfunction="QSPI_SCLK_52" pintype="output"/>
+    </net>
+    <net code="16" name="/QSPI_SD0" class="Default">
+      <node ref="U2" pin="5" pinfunction="DI/IO_{0}_5" pintype="bidirectional"/>
+      <node ref="U3" pin="53" pinfunction="QSPI_SD0_53" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="/QSPI_SD1" class="Default">
+      <node ref="U2" pin="2" pinfunction="DO/IO_{1}_2" pintype="bidirectional"/>
+      <node ref="U3" pin="55" pinfunction="QSPI_SD1_55" pintype="bidirectional"/>
+    </net>
+    <net code="18" name="/QSPI_SD2" class="Default">
+      <node ref="U2" pin="3" pinfunction="~{WP}/IO_{2}_3" pintype="bidirectional"/>
+      <node ref="U3" pin="54" pinfunction="QSPI_SD2_54" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/QSPI_SD3" class="Default">
+      <node ref="U2" pin="7" pinfunction="~{HOLD}/~{RESET}/IO_{3}_7" pintype="bidirectional"/>
+      <node ref="U3" pin="51" pinfunction="QSPI_SD3_51" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="/QSPI_SS" class="Default">
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U2" pin="1" pinfunction="~{CS}_1" pintype="input"/>
+      <node ref="U3" pin="56" pinfunction="~{QSPI_SS}_56" pintype="output"/>
+    </net>
+    <net code="21" name="/RF_ANT_433" class="Default">
+      <node ref="C15" pin="2" pintype="passive"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="ANT_1" pintype="passive"/>
+    </net>
+    <net code="22" name="/USB_DM_CONN" class="Default">
+      <node ref="P1" pin="A7" pinfunction="D-_A7" pintype="bidirectional"/>
+      <node ref="U5" pin="3" pinfunction="I/O2_3" pintype="passive"/>
+    </net>
+    <net code="23" name="/USB_DM_ESD" class="Default">
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U5" pin="4" pinfunction="I/O2_4" pintype="passive"/>
+    </net>
+    <net code="24" name="/USB_DP_CONN" class="Default">
+      <node ref="P1" pin="A6" pinfunction="D+_A6" pintype="bidirectional"/>
+      <node ref="U5" pin="1" pinfunction="I/O1_1" pintype="passive"/>
+    </net>
+    <net code="25" name="/USB_DP_ESD" class="Default">
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U5" pin="6" pinfunction="I/O1_6" pintype="passive"/>
+    </net>
+    <net code="26" name="/XIN" class="Default">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="U3" pin="20" pinfunction="XIN_20" pintype="input"/>
+      <node ref="Y1" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="27" name="/XOUT" class="Default">
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="U3" pin="21" pinfunction="XOUT_21" pintype="output"/>
+    </net>
+    <net code="28" name="GND" class="Default">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C10" pin="2" pintype="passive"/>
+      <node ref="C11" pin="2" pintype="passive"/>
+      <node ref="C12" pin="2" pintype="passive"/>
+      <node ref="C13" pin="2" pintype="passive"/>
+      <node ref="C14" pin="2" pintype="passive"/>
+      <node ref="C15" pin="1" pintype="passive"/>
+      <node ref="C16" pin="2" pintype="passive"/>
+      <node ref="C17" pin="2" pintype="passive"/>
+      <node ref="C18" pin="2" pintype="passive"/>
+      <node ref="C19" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C20" pin="2" pintype="passive"/>
+      <node ref="C21" pin="1" pintype="passive"/>
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="C8" pin="2" pintype="passive"/>
+      <node ref="C9" pin="2" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="Ext_2" pintype="passive"/>
+      <node ref="P1" pin="A1" pinfunction="GND_A1" pintype="passive"/>
+      <node ref="P1" pin="A12" pinfunction="GND_A12" pintype="passive"/>
+      <node ref="P1" pin="B1" pinfunction="GND_B1" pintype="passive"/>
+      <node ref="P1" pin="B12" pinfunction="GND_B12" pintype="passive"/>
+      <node ref="P1" pin="SH" pinfunction="SHIELD_SH" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U1" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U2" pin="4" pinfunction="GND_4" pintype="power_in"/>
+      <node ref="U3" pin="19" pinfunction="TESTEN_19" pintype="input"/>
+      <node ref="U3" pin="57" pinfunction="GND_57" pintype="power_in"/>
+      <node ref="U4" pin="16" pinfunction="GND_16" pintype="passive"/>
+      <node ref="U4" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U4" pin="9" pinfunction="GND_9" pintype="passive"/>
+      <node ref="U5" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="Y1" pin="2" pinfunction="G_2" pintype="passive"/>
+      <node ref="Y1" pin="4" pinfunction="G_4" pintype="passive"/>
+    </net>
+    <net code="29" name="Net-(C2-Pad1)" class="Default">
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="Y1" pin="3" pinfunction="3_3" pintype="passive"/>
+    </net>
+    <net code="30" name="Net-(J1-In)" class="Default">
+      <node ref="C21" pin="2" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="In_1" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+    </net>
+    <net code="31" name="Net-(P1-CC)" class="Default">
+      <node ref="P1" pin="A5" pinfunction="CC_A5" pintype="bidirectional"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+    </net>
+    <net code="32" name="Net-(R1-Pad1)" class="Default">
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="SW1" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="33" name="Net-(U3-USB_DM)" class="Default">
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="U3" pin="46" pinfunction="USB_DM_46" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="Net-(U3-USB_DP)" class="Default">
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="U3" pin="47" pinfunction="USB_DP_47" pintype="bidirectional"/>
+    </net>
+    <net code="35" name="VBUS" class="Default">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="P1" pin="A4" pinfunction="VBUS_A4" pintype="passive"/>
+      <node ref="P1" pin="A9" pinfunction="VBUS_A9" pintype="passive"/>
+      <node ref="P1" pin="B4" pinfunction="VBUS_B4" pintype="passive"/>
+      <node ref="P1" pin="B9" pinfunction="VBUS_B9" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="VIN_1" pintype="power_in"/>
+      <node ref="U1" pin="3" pinfunction="EN_3" pintype="input"/>
+      <node ref="U5" pin="5" pinfunction="VBUS_5" pintype="passive"/>
+    </net>
+    <net code="36" name="unconnected-(P1-VCONN-PadB5)" class="Default">
+      <node ref="P1" pin="B5" pinfunction="VCONN_B5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U1-NC-Pad4)" class="Default">
+      <node ref="U1" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U3-GPIO0-Pad2)" class="Default">
+      <node ref="U3" pin="2" pinfunction="GPIO0_2" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="39" name="unconnected-(U3-GPIO1-Pad3)" class="Default">
+      <node ref="U3" pin="3" pinfunction="GPIO1_3" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="40" name="unconnected-(U3-GPIO2-Pad4)" class="Default">
+      <node ref="U3" pin="4" pinfunction="GPIO2_4" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="41" name="unconnected-(U3-GPIO3-Pad5)" class="Default">
+      <node ref="U3" pin="5" pinfunction="GPIO3_5" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="42" name="unconnected-(U3-GPIO4-Pad6)" class="Default">
+      <node ref="U3" pin="6" pinfunction="GPIO4_6" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="43" name="unconnected-(U3-GPIO5-Pad7)" class="Default">
+      <node ref="U3" pin="7" pinfunction="GPIO5_7" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U3-GPIO6-Pad8)" class="Default">
+      <node ref="U3" pin="8" pinfunction="GPIO6_8" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U3-GPIO7-Pad9)" class="Default">
+      <node ref="U3" pin="9" pinfunction="GPIO7_9" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U3-GPIO8-Pad11)" class="Default">
+      <node ref="U3" pin="11" pinfunction="GPIO8_11" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U3-GPIO9-Pad12)" class="Default">
+      <node ref="U3" pin="12" pinfunction="GPIO9_12" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U3-GPIO14-Pad17)" class="Default">
+      <node ref="U3" pin="17" pinfunction="GPIO14_17" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U3-GPIO15-Pad18)" class="Default">
+      <node ref="U3" pin="18" pinfunction="GPIO15_18" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="50" name="unconnected-(U3-GPIO23-Pad35)" class="Default">
+      <node ref="U3" pin="35" pinfunction="GPIO23_35" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="51" name="unconnected-(U3-GPIO24-Pad36)" class="Default">
+      <node ref="U3" pin="36" pinfunction="GPIO24_36" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="52" name="unconnected-(U3-GPIO25-Pad37)" class="Default">
+      <node ref="U3" pin="37" pinfunction="GPIO25_37" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="53" name="unconnected-(U3-GPIO26/ADC0-Pad38)" class="Default">
+      <node ref="U3" pin="38" pinfunction="GPIO26/ADC0_38" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="54" name="unconnected-(U3-GPIO27/ADC1-Pad39)" class="Default">
+      <node ref="U3" pin="39" pinfunction="GPIO27/ADC1_39" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="55" name="unconnected-(U3-GPIO28/ADC2-Pad40)" class="Default">
+      <node ref="U3" pin="40" pinfunction="GPIO28/ADC2_40" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="56" name="unconnected-(U3-GPIO29/ADC3-Pad41)" class="Default">
+      <node ref="U3" pin="41" pinfunction="GPIO29/ADC3_41" pintype="bidirectional+no_connect"/>
+    </net>
+    <net code="57" name="unconnected-(U3-RUN-Pad26)" class="Default">
+      <node ref="U3" pin="26" pinfunction="RUN_26" pintype="input+no_connect"/>
+    </net>
+    <net code="58" name="unconnected-(U3-SWCLK-Pad24)" class="Default">
+      <node ref="U3" pin="24" pinfunction="SWCLK_24" pintype="input+no_connect"/>
+    </net>
+    <net code="59" name="unconnected-(U3-SWDIO-Pad25)" class="Default">
+      <node ref="U3" pin="25" pinfunction="SWDIO_25" pintype="bidirectional+no_connect"/>
+    </net>
+  </nets>
+</export>

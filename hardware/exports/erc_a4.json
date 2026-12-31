@@ -1,0 +1,68 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T22:28:07",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.3",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/2977ac96-018b-5fc8-9ef6-490b7c641ed9",
+            "violations": [
+                {
+                    "description": "The current configuration does not include the footprint library 'setucare_local'",
+                    "items": [
+                        {
+                            "description": "Symbol P1 [USB_C_Plug_USB2.0]",
+                            "pos": {
+                                "x": 0.2921,
+                                "y": 0.4064
+                            },
+                            "uuid": "688026d0-bc34-5857-88f0-487b8c61a1e4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                },
+                {
+                    "description": "The current configuration does not include the footprint library 'setucare_local'",
+                    "items": [
+                        {
+                            "description": "Symbol U4 [Ai-Thinker-Ra-01]",
+                            "pos": {
+                                "x": 2.4257,
+                                "y": 0.8382
+                            },
+                            "uuid": "e689ae11-6369-57f1-8895-bfff231c84ca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "footprint_link_issues"
+                }
+            ]
+        }
+    ],
+    "source": "setucare_rp2040_dongle_a4.kicad_sch"
+}

@@ -1,0 +1,39 @@
+RefDes,Category,Value,MPN,Footprint,DNP,Notes
+C1,Capacitor,15pF,GRM1555C1H150JA01D,Capacitor_SMD:C_0402_1005Metric,No,"Y1 load cap (12 MHz, CL ~ 9-10 pF)"
+C2,Capacitor,15pF,GRM1555C1H150JA01D,Capacitor_SMD:C_0402_1005Metric,No,"Y1 load cap (12 MHz, CL ~ 9-10 pF)"
+C3,Capacitor,10uF,GRM21BR61C106KE15L,Capacitor_SMD:C_0805_2012Metric,No,VBUS input bulk cap near U1.1
+C4,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,U2 W25Q128JVS local decoupling
+C5,Capacitor,10uF,GRM21BR61C106KE15L,Capacitor_SMD:C_0805_2012Metric,No,+3V3 LDO output bulk cap near U1.5
+C6,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 DVDD (+1V1) decoupling
+C7,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 DVDD (+1V1) decoupling
+C8,Capacitor,1uF,GRM155R61C105KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 VREG_VOUT (+1V1) bulk cap
+C9,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 +3V3 decoupling
+C10,Capacitor,1uF,GRM155R61C105KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 VREG_VIN (+3V3) bulk cap
+C11,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 IOVDD/USB_VDD decoupling
+C12,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 IOVDD decoupling
+C13,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 IOVDD_33 decoupling (B.Cu under U3)
+C14,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 IOVDD_22 decoupling (B.Cu under U3)
+C15,Capacitor,DNP,,Capacitor_SMD:C_0402_1005Metric,Yes,Pi-match shunt (radio side) - leave unpopulated by default
+C16,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 IOVDD/ADC_AVDD decoupling
+C17,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,RP2040 IOVDD decoupling
+C18,Capacitor,10uF,GRM21BR61C106KE15L,Capacitor_SMD:C_0805_2012Metric,No,+3V3_RF bulk reservoir near Ra-01
+C19,Capacitor,100nF,GRM155R71C104KA88D,Capacitor_SMD:C_0402_1005Metric,No,Ra-01 VDD HF decoupling
+C20,Capacitor,100pF,GRM1555C1H101JA01D,Capacitor_SMD:C_0402_1005Metric,No,Ra-01 VDD 433 MHz RF bypass (C0G/NP0)
+C21,Capacitor,DNP,,Capacitor_SMD:C_0402_1005Metric,Yes,Pi-match shunt (SMA side) - leave unpopulated by default
+FB1,Ferrite Bead,600R@100M,BLM18PG601SN1D,Inductor_SMD:L_0603_1608Metric,No,Isolates +3V3 -> +3V3_RF (600 ohm @ 100 MHz)
+J1,RF Connector,SMA_433MHz,Amphenol 132289,Connector_Coaxial:SMA_Amphenol_132289_EdgeMount,No,Edge-mount 50-ohm SMA for 433 MHz screw antenna
+P1,USB Connector,USB_C_PLUG_M,Molex 105444-0001,setucare_local:USB_C_Plug_Molex_105444,No,Male USB-C plug for direct tablet/PC OTG connection
+R1,Resistor,1k,RC0402FR-071KL,Resistor_SMD:R_0402_1005Metric,No,USB_BOOT button series resistor
+R2,Resistor,5.1k 1%,RC0402FR-075K1L,Resistor_SMD:R_0402_1005Metric,No,USB-C CC1 (A5) Rd pull-down (B5 NC)
+R4,Resistor,10k,RC0402FR-0710KL,Resistor_SMD:R_0402_1005Metric,No,QSPI_SS pull-up to +3V3
+R5,Resistor,1k,RC0402FR-071KL,Resistor_SMD:R_0402_1005Metric,No,XOUT series damping resistor
+R6,Resistor,27R 1%,RC0402FR-0727RL,Resistor_SMD:R_0402_1005Metric,No,USB_DP series termination (near U3.47)
+R7,Resistor,27R 1%,RC0402FR-0727RL,Resistor_SMD:R_0402_1005Metric,No,USB_DM series termination (near U3.46)
+R8,Resistor,0R,RC0402JR-070RL,Resistor_SMD:R_0402_1005Metric,No,50-ohm RF feed jumper (series element of pi-match)
+SW1,Switch,BOOT,TL3342F160QG,Button_Switch_SMD:SW_SPST_TL3342,No,BOOTSEL tactile push-button (active low)
+U1,IC / Module,AP2112K-3.3,AP2112K-3.3TRG1,Package_TO_SOT_SMD:SOT-23-5,No,3.3 V 600 mA low-noise LDO regulator
+U2,IC / Module,W25Q128JVS,W25Q128JVSIQ,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,No,16 MB (128 Mbit) QSPI NOR Flash
+U3,IC / Module,RP2040,SC0914(13),Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm,No,Dual-core ARM Cortex-M0+ MCU (133 MHz)
+U4,IC / Module,Ra-01 (SX1278),Ai-Thinker Ra-01,setucare_local:Ai-Thinker-Ra-01-LoRa,No,433 MHz Semtech SX1278 LoRa module (Ra-01 footprint)
+U5,IC / Module,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,No,USB 2.0 ESD protection TVS array (D+/D-/VBUS)
+Y1,Crystal,12MHz,ABM8-272-T3,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,No,12 MHz +/-10 ppm quartz crystal

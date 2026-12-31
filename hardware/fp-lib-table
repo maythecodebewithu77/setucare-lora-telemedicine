@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "setucare_local")(type "KiCad")(uri "${KIPRJMOD}/setucare_local.pretty")(options "")(descr "Project-local footprints with official vendor 3D STEP models"))
+)
