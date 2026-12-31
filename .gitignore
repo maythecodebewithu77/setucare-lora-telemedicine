@@ -1,0 +1,24 @@
+# KiCad temporary & backup files
+*.lck
+*.kicad_prl
+*-backups/
+fp-info-cache
+sym-lib-table.bak
+*.bak
+*.bck
+
+# PlatformIO / Arduino build outputs
+.pio/
+.pioenvs/
+.piolibdeps/
+.vscode/
+build/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
